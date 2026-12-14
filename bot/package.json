@@ -1,0 +1,1 @@
+{"name":"fightradar-discord","version":"0.1.0","type":"module","private":true,"engines":{"node":">=20"},"scripts":{"start":"node --env-file=.env bot.mjs","check":"node --check bot.mjs"},"dependencies":{"discord.js":"^14.19.3"}}

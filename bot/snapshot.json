@@ -1,0 +1,249 @@
+[
+  {
+    "id": "haney-paro",
+    "sport": "BOXING",
+    "name": "Welterweight Unification",
+    "date": "2026-12-19",
+    "time": "2026-12-20T01:00:00Z",
+    "venue": "Chase Center · San Francisco",
+    "network": "DAZN",
+    "headline": "WBO & IBF welterweight titles",
+    "colors": [
+      "#c4a140",
+      "#3263e5"
+    ],
+    "source": "https://www.boxingscene.com/schedule",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Devin Haney",
+        "b": "Liam Paro",
+        "division": "Welterweight"
+      },
+      {
+        "a": "Jesus Ramos",
+        "b": "Francis Hogan"
+      },
+      {
+        "a": "Brian Norman Jr.",
+        "b": "Abel Ramos"
+      }
+    ]
+  },
+  {
+    "id": "cacace-ball",
+    "sport": "BOXING",
+    "name": "Cacace vs Ball",
+    "date": "2026-12-19",
+    "venue": "Belfast, Northern Ireland",
+    "network": "DAZN",
+    "headline": "WBA super featherweight title",
+    "colors": [
+      "#1ba56c",
+      "#e34749"
+    ],
+    "source": "https://boxingscorecard.com/schedule",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Anthony Cacace",
+        "b": "Nick Ball",
+        "division": "Super featherweight"
+      }
+    ]
+  },
+  {
+    "id": "miller-yoka",
+    "sport": "BOXING",
+    "name": "Heavyweight Showdown",
+    "date": "2026-12-20",
+    "venue": "Accra, Ghana",
+    "network": "DAZN",
+    "headline": "Heavyweight bout",
+    "colors": [
+      "#e1b358",
+      "#bf4646"
+    ],
+    "source": "https://ringwalks.com/boxing-schedule/",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Jarrell Miller",
+        "b": "Tony Yoka",
+        "division": "Heavyweight"
+      }
+    ]
+  },
+  {
+    "id": "serrano-falzon",
+    "sport": "BOXING",
+    "name": "Serrano vs Falzon",
+    "date": "2027-01-09",
+    "venue": "Coliseo de Puerto Rico · San Juan",
+    "network": "DAZN",
+    "headline": "Major professional boxing",
+    "colors": [
+      "#f45177",
+      "#6d79ee"
+    ],
+    "source": "https://www.boxingscene.com/schedule",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Amanda Serrano",
+        "b": "Skye Falzon"
+      },
+      {
+        "a": "Oscar Collazo",
+        "b": "Joey Canoy"
+      },
+      {
+        "a": "Shurretta Metcalf",
+        "b": "Krystal Rosado"
+      }
+    ]
+  },
+  {
+    "id": "brady-bonfim",
+    "sport": "UFC",
+    "name": "UFC Fight Night",
+    "date": "2027-01-23",
+    "time": "2027-01-24T01:00:00Z",
+    "venue": "Meta APEX · Las Vegas",
+    "network": "Paramount+",
+    "headline": "Welterweight main event",
+    "colors": [
+      "#cc384d",
+      "#43c6a0"
+    ],
+    "source": "https://www.ufc.com/events",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Sean Brady",
+        "b": "Gabriel Bonfim",
+        "division": "Welterweight"
+      }
+    ]
+  },
+  {
+    "id": "ufc-336",
+    "sport": "UFC",
+    "name": "UFC 336",
+    "date": "2027-01-30",
+    "venue": "Scotiabank Arena · Toronto",
+    "network": "Paramount+",
+    "headline": "Championship doubleheader",
+    "colors": [
+      "#e5a744",
+      "#ed514e"
+    ],
+    "source": "https://www.ufc.com/news/two-electric-title-fights-announced-ufc-336",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Joshua Van",
+        "b": "Manel Kape",
+        "division": "Flyweight title"
+      },
+      {
+        "a": "Carlos Prates",
+        "b": "Michael Morales",
+        "division": "Interim welterweight title"
+      }
+    ]
+  },
+  {
+    "id": "garcia-lopez",
+    "sport": "BOXING",
+    "name": "Garcia vs Lopez",
+    "date": "2027-02-06",
+    "venue": "MGM Grand Garden Arena · Las Vegas",
+    "network": "TBA",
+    "headline": "Major professional boxing",
+    "colors": [
+      "#d24a69",
+      "#d7a850"
+    ],
+    "source": "https://www.boxingscene.com/schedule",
+    "status": "scheduled",
+    "fights": [
+      {
+        "a": "Ryan Garcia",
+        "b": "Teofimo Lopez"
+      }
+    ]
+  },
+  {
+    "id": "bivol-smith",
+    "sport": "BOXING",
+    "name": "Bivol vs Smith",
+    "date": "2026-12-12",
+    "venue": "Yekaterinburg, Russia",
+    "network": "TBA",
+    "headline": "Unified light heavyweight titles",
+    "colors": [
+      "#d0a547",
+      "#4f91ca"
+    ],
+    "source": "https://www.boxingscene.com/results",
+    "status": "finished",
+    "fights": [
+      {
+        "a": "Dmitry Bivol",
+        "b": "Callum Smith",
+        "winner": "Dmitry Bivol",
+        "method": "Unanimous decision",
+        "round": 12,
+        "score": "119–109, 119–109, 118–110"
+      }
+    ]
+  },
+  {
+    "id": "fury-joshua",
+    "sport": "BOXING",
+    "name": "Fury vs Joshua",
+    "date": "2026-12-11",
+    "venue": "Cardiff, Wales",
+    "network": "TBA",
+    "headline": "Heavyweight main event",
+    "colors": [
+      "#b1b9c7",
+      "#c68c45"
+    ],
+    "source": "https://www.boxingscene.com/results",
+    "status": "finished",
+    "fights": [
+      {
+        "a": "Tyson Fury",
+        "b": "Anthony Joshua",
+        "winner": "Anthony Joshua",
+        "method": "Majority decision",
+        "round": 12
+      }
+    ]
+  },
+  {
+    "id": "ufc-335",
+    "sport": "UFC",
+    "name": "UFC 335",
+    "date": "2026-12-12",
+    "venue": "T-Mobile Arena · Las Vegas",
+    "network": "TBA",
+    "headline": "BMF championship",
+    "colors": [
+      "#d1a33f",
+      "#4b9d72"
+    ],
+    "source": "https://www.ufc.com/news/ufc-335-oliveira-vs-lopes-results",
+    "status": "finished",
+    "fights": [
+      {
+        "a": "Charles Oliveira",
+        "b": "Diego Lopes",
+        "winner": "Diego Lopes",
+        "method": "KO"
+      }
+    ]
+  }
+]

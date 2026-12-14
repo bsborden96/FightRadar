@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" role="img" aria-label="FightRadar octagon and boxing glove">
+  <path d="M23 4h26l19 19v26L49 68H23L4 49V23Z" fill="#14191e" stroke="#eef2f5" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M36 10a26 26 0 0 1 26 26H36Z" fill="#ed3a46" opacity=".18"/>
+  <path d="M36 12a24 24 0 0 1 24 24M36 20a16 16 0 0 1 16 16" fill="none" stroke="#f04450" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M36 36 56 16" stroke="#f04450" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="57" cy="15" r="3.8" fill="#f04450"/>
+  <!-- One continuous boxing glove silhouette, with thumb seam and cuff in negative space. -->
+  <g transform="translate(0 0)">
+    <path d="M15 35c-3-6 0-14 7-17 7-3 17-1 20 6l4 11c2 6-1 12-7 15l-1 9H20l-1-9c-5-3-7-9-4-15Z" fill="#f4f6f7"/>
+    <path d="M15 35c3-4 8-5 12-1l5 5c2 2 5 0 5-2" fill="none" stroke="#14191e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M20 51h18" stroke="#14191e" stroke-width="3"/>
+    <path d="M23 55h12" stroke="#f04450" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
