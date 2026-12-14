@@ -1,9 +1,12 @@
 "use client";
 import {apiUrl,assetUrl} from "@/lib/client-urls";
 import {useEffect,useMemo,useState} from 'react';
+import {useFighterPhoto} from '@/hooks/use-fighter-photo';
 import {Search,Trophy,RefreshCw} from 'lucide-react';
 import {rankingsSnapshot,rankLabel,orgs,officialUrl,cleanName,rankMatches,type RankGroup,type RankRow} from '@/lib/rankings';
 type Sport='UFC'|'BOXING';
+function RankFace({name,sport}:{name:string;sport:Sport}){const {ref,photo,fail}=useFighterPhoto(name,sport);return <span ref={el=>{ref.current=el}} className="fr-ranking-face" title={photo?.credit||name}>{photo?.photo?<img src={assetUrl(photo.photo)} alt="" referrerPolicy="no-referrer" loading="lazy" decoding="async" onError={fail}/>:<small>{name.split(' ').map(n=>n[0]).slice(0,2).join('')}</small>}</span>}
+
 export function FighterRank({name,sport,division}:{name:string;sport:Sport;division?:string}){
  const [groups,setGroups]=useState(rankingsSnapshot.groups),[checked,setChecked]=useState(rankingsSnapshot.checkedAt);
  useEffect(()=>{
@@ -35,7 +38,7 @@ export default function Rankings(){
   return groups.map(g=>({...g,rows:g.rows.filter(r=>(org==='All'||r.org===org)&&(search?cleanName(r.name).includes(search):true))})).filter(g=>g.rows.length);
  },[data,selected,sport,gender,org,search]);
  const choice=(s:Sport)=>{setSport(s);setGender('Men');setDivision('');setOrg('All');setQuery('')};
- const showRow=(r:RankRow,i:number)=> <div className={'fr-rank-row '+(r.rank===null?'fr-rank-champ':'')} key={r.org+r.name+i}><span className="fr-rank-position">{r.rank===null?<Trophy size={18}/>:r.rank}</span><div><strong>{r.name}</strong>{r.rank===null&&<small>{r.title||'Titleholder'}</small>}</div>{r.country&&<small className="fr-rank-country">{r.country}</small>}<a href={officialUrl(r)} target="_blank" rel="noreferrer" title={'Source '+(r.sourceDate||'')}>{r.org}{r.sourceDate&&<small>{r.sourceDate}</small>}</a></div>;
+ const showRow=(r:RankRow,i:number)=> <div className={'fr-rank-row '+(r.rank===null?'fr-rank-champ':'')} key={r.org+r.name+i}><span className="fr-rank-position">{r.rank===null?<Trophy size={18}/>:r.rank}</span><div className="fr-rank-name"><RankFace name={r.name} sport={sport}/><div><strong>{r.name}</strong>{r.rank===null&&<small>{r.title||'Titleholder'}</small>}</div></div>{r.country&&<small className="fr-rank-country">{r.country}</small>}<a href={officialUrl(r)} target="_blank" rel="noreferrer" title={'Source '+(r.sourceDate||'')}>{r.org}{r.sourceDate&&<small>{r.sourceDate}</small>}</a></div>;
  return <section className="fr-rankings"><div className="fr-page-intro"><div><h1>Rankings</h1><p>Professional contenders and champions by weight class.</p></div><button className="outline" onClick={()=>setReload(x=>x+1)} aria-label="Refresh rankings"><RefreshCw size={17}/></button></div>
  <div className="fr-rank-controls"><div className="fr-segments" aria-label="Ranking sport">{(['UFC','BOXING'] as Sport[]).map(s=><button key={s} className={sport===s?'selected':''} onClick={()=>choice(s)} aria-pressed={sport===s}>{s==='UFC'?'UFC':'Boxing'}</button>)}</div><div className="fr-rank-selects"><label>Division<select value={selected?.id||''} onChange={e=>{setDivision(e.target.value);setQuery('')}}>{options.map(g=><option key={g.id} value={g.id}>{g.division}</option>)}</select></label><label>Category<select value={gender} onChange={e=>{setGender(e.target.value);setDivision('')}}><option>Men</option><option>Women</option></select></label>{sport==='BOXING'&&<label>Organization<select value={org} onChange={e=>setOrg(e.target.value)}>{['All',...orgs].map(o=><option key={o}>{o}</option>)}</select></label>}</div><label className="fr-search"><Search size={18}/><input type="search" placeholder="Find a ranked fighter" aria-label="Find a ranked fighter" value={query} onChange={e=>setQuery(e.target.value)}/></label></div>
  <div className="fr-rank-note"><span>{search?'Search across listed divisions':status+' · '+new Date(updated.length===10?updated+'T12:00:00Z':updated).toLocaleDateString('en-US')}</span><a href={sport==='UFC'?'https://www.ufc.com/rankings':'https://www.boxwelt.com/rankings/'} target="_blank" rel="noreferrer">{sport==='UFC'?'Official UFC':'Rankings compiled by BOXWELT'}</a></div>

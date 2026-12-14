@@ -1,6 +1,10 @@
 import boxing from './boxing-profiles.json';
 import ufc from './ufc-profiles.json';
-export type Profile={name:string;page?:string;sourceName?:string;photo?:string;photoPage?:string;credit?:string;license?:string;licenseUrl?:string;photoKind?:string;birthDate?:string;age?:number;height?:string;weight?:string;reach?:string;country?:string;style?:string;record?:string;nickname?:string;kos?:number;submissions?:number;decisions?:number;firstRoundFinishes?:number;noContests?:number;recordSource?:string;recordPage?:string;strikeAccuracy?:number;strikeDefense?:number;takedownAccuracy?:number;takedownDefense?:number;strikesLandedPerMin?:number;strikesAbsorbedPerMin?:number;takedownsPer15?:number;submissionsPer15?:number;avgFightTime?:string;gym?:string;debut?:string;legReach?:string;checked?:string};
+import boxingPhotos from './boxing-photos.json';
+import ufcPhotos from './ufc-photos.json';
+export type Profile={name:string;page?:string;sourceName?:string;photo?:string;photoPage?:string;credit?:string;license?:string;licenseUrl?:string;photoKind?:string;originalPhoto?:string;actionPhoto?:string;actionCaption?:string;actionPage?:string;birthDate?:string;age?:number;height?:string;weight?:string;reach?:string;country?:string;style?:string;record?:string;nickname?:string;kos?:number;submissions?:number;decisions?:number;firstRoundFinishes?:number;noContests?:number;recordSource?:string;recordPage?:string;strikeAccuracy?:number;strikeDefense?:number;takedownAccuracy?:number;takedownDefense?:number;strikesLandedPerMin?:number;strikesAbsorbedPerMin?:number;takedownsPer15?:number;submissionsPer15?:number;avgFightTime?:string;gym?:string;debut?:string;legReach?:string;checked?:string};
 export const profileKey=(n:string)=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/gi,'').toLowerCase();
 export const knownProfiles:Record<string,Profile>={...boxing,...ufc};
-export function knownProfile(n:string){return knownProfiles[profileKey(n)]}
+const photoCatalog:Record<string,Profile>={...boxingPhotos,...ufcPhotos};
+export const catalogPhoto=(n:string)=>photoCatalog[profileKey(n)];
+export function knownProfile(n:string):Profile|undefined {const k=profileKey(n),data=knownProfiles[k],photo=photoCatalog[k];if(!data&&!photo)return;return {...photo,...data,name:n,...(photo?.actionPhoto?{actionPhoto:photo.actionPhoto,actionCaption:photo.actionCaption,actionPage:photo.actionPage}:{})};}
