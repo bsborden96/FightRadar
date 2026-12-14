@@ -23,5 +23,5 @@ export async function GET(){
  const events=mergeFeed(ufc?.events,boxing?.events);
  const providers=[{name:'UFCalendar',sport:'UFC',status:ufcOK?'connected':ufc?'cached':'snapshot',updatedAt:ufc?new Date(ufc.at).toISOString():null},{name:'Open Boxing',sport:'BOXING',status:boxingOK?(boxingResultsOK?'connected':'schedule only'):boxing?'cached':'snapshot',updatedAt:boxing?new Date(boxing.at).toISOString():null}];
  const updatedAt=ufc||boxing?new Date(Math.max(ufc?.at||0,boxing?.at||0)).toISOString():null;
- return Response.json({events,providers,updatedAt,mode:ufcOK&&boxingOK&&boxingResultsOK?'automatic feeds':ufcOK||boxingOK?'partial automatic feed':ufc||boxing?'cached feed':'curated snapshot',liveRounds:{UFC:'ESPN UFC scoreboard',BOXING:null}},{headers:{'Cache-Control':'private, max-age=60'}});
+ return Response.json({events,providers,updatedAt,mode:ufcOK&&boxingOK&&boxingResultsOK?'automatic feeds':ufcOK||boxingOK?'partial automatic feed':ufc||boxing?'cached feed':'curated snapshot',liveRounds:{UFC:'ESPN UFC scoreboard',BOXING:null}},{headers:{'Access-Control-Allow-Origin':'https://bsborden96.github.io','Cache-Control':'private, max-age=60'}});
 }

@@ -1,4 +1,5 @@
 "use client";
+import {apiUrl,assetUrl} from "@/lib/client-urls";
 import {useEffect,useMemo,useState} from 'react';
 import {Search,Trophy,RefreshCw} from 'lucide-react';
 import {rankingsSnapshot,rankLabel,orgs,officialUrl,cleanName,rankMatches,type RankGroup,type RankRow} from '@/lib/rankings';
@@ -10,7 +11,7 @@ export function FighterRank({name,sport,division}:{name:string;sport:Sport;divis
   const c=new AbortController();
   const target=sport==='UFC'?rankingsSnapshot.groups.filter(g=>g.sport==='UFC').slice(0,1):rankingsSnapshot.groups.filter(g=>g.sport===sport&&(g.rows.some(r=>cleanName(r.name)===cleanName(name))||cleanName(division||'').includes(cleanName(g.division))&&!!division)).slice(0,4);
   if(!target.length)return;
-  const refresh=()=>Promise.all(target.map(async g=>{try{const r=await fetch('/api/rankings/'+encodeURIComponent(g.id),{signal:c.signal});if(!r.ok)return null;return await r.json() as {groups:RankGroup[];checkedAt:string;mode:string}}catch{return null}})).then(results=>{if(c.signal.aborted)return;const returned=results.filter(x=>x&&Array.isArray(x.groups)).flatMap(x=>x!.groups);setGroups(old=>old.map(g=>returned.find(r=>r.id===g.id)||g));const days=results.filter(x=>x?.mode==='connected').map(x=>x!.checkedAt);if(days.length)setChecked(days.sort()[0])});
+  const refresh=()=>Promise.all(target.map(async g=>{try{const r=await fetch(apiUrl('/api/rankings/'+encodeURIComponent(g.id)),{signal:c.signal});if(!r.ok)return null;return await r.json() as {groups:RankGroup[];checkedAt:string;mode:string}}catch{return null}})).then(results=>{if(c.signal.aborted)return;const returned=results.filter(x=>x&&Array.isArray(x.groups)).flatMap(x=>x!.groups);setGroups(old=>old.map(g=>returned.find(r=>r.id===g.id)||g));const days=results.filter(x=>x?.mode==='connected').map(x=>x!.checkedAt);if(days.length)setChecked(days.sort()[0])});
   refresh();const t=setInterval(refresh,6*3600000);return()=>{c.abort();clearInterval(t)};
  },[name,sport,division]);
  const ranks=rankMatches(groups,sport,name);
@@ -23,7 +24,7 @@ export default function Rankings(){
  const selected=options.find(g=>g.id===division)||options[0];
  useEffect(()=>{
   if(!selected)return;const c=new AbortController();setStatus('Checking rankings…');
-  const refresh=async()=>{try{const r=await fetch('/api/rankings/'+encodeURIComponent(selected.id),{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('Unavailable');const d=await r.json() as {groups:RankGroup[];checkedAt:string;mode:string};if(c.signal.aborted||!Array.isArray(d.groups))return;
+  const refresh=async()=>{try{const r=await fetch(apiUrl('/api/rankings/'+encodeURIComponent(selected.id)),{signal:c.signal,cache:'no-store'});if(!r.ok)throw Error('Unavailable');const d=await r.json() as {groups:RankGroup[];checkedAt:string;mode:string};if(c.signal.aborted||!Array.isArray(d.groups))return;
    setData(old=>old.map(g=>d.groups.find(x=>x.id===g.id)||g));setUpdated(d.checkedAt);setStatus(d.mode==='connected'?'Updated':'Latest available');
   }catch{if(!c.signal.aborted)setStatus('Latest available')}};
   refresh();const t=setInterval(refresh,6*3600000);return()=>{c.abort();clearInterval(t)};

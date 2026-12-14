@@ -1,4 +1,5 @@
 "use client";
+import {apiUrl,assetUrl} from "@/lib/client-urls";
 import {useEffect,useState} from 'react';
 import {ChampionshipBadge} from '@/components/championship';
 import {titleCount} from '@/lib/championship';
@@ -12,16 +13,16 @@ const normalize=(n:string)=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const names=(f:{a:string;b:string})=>[normalize(f.a),normalize(f.b)].sort().join('|');
 function useProfiles(fight:Fight,sport?:Event["sport"]){
  const [profiles,setProfiles]=useState<Profile[]>([]);
- useEffect(()=>{const controller=new AbortController();setProfiles([]);if(fight.a==='TBA'&&fight.b==='TBA')return;const refresh=()=>fetch('/api/profiles?sport='+encodeURIComponent(sport||'BOXING')+'&names='+encodeURIComponent(fight.a+'|'+fight.b),{signal:controller.signal}).then(r=>r.json()).then((d:any)=>{if(Array.isArray(d.profiles))setProfiles(d.profiles)}).catch(()=>{});refresh();const t=setInterval(refresh,20*60_000);return()=>{clearInterval(t);controller.abort()}},[fight.a,fight.b,sport]);
+ useEffect(()=>{const controller=new AbortController();setProfiles([]);if(fight.a==='TBA'&&fight.b==='TBA')return;const refresh=()=>fetch(apiUrl('/api/profiles?sport='+encodeURIComponent(sport||'BOXING')+'&names='+encodeURIComponent(fight.a+'|'+fight.b)),{signal:controller.signal}).then(r=>r.json()).then((d:any)=>{if(Array.isArray(d.profiles))setProfiles(d.profiles)}).catch(()=>{});refresh();const t=setInterval(refresh,20*60_000);return()=>{clearInterval(t);controller.abort()}},[fight.a,fight.b,sport]);
  const pick=(n:string)=>{const seed=knownProfile(n),remote=profiles.find(p=>normalize(p.name)===normalize(n));return seed?{...seed,...remote,...(seed.photo?{photo:seed.photo,credit:seed.credit,photoPage:seed.photoPage,license:seed.license,photoKind:seed.photoKind}: {})}:remote};return [pick(fight.a),pick(fight.b)] as const;
 }
 function initials(name:string){return name.split(' ').filter(Boolean).map(n=>n[0]).slice(0,2).join('').toUpperCase()}
 function Portrait({name,profile,side}:{name:string;profile?:Profile;side:'a'|'b'}){
  const [broken,setBroken]=useState(false);
  useEffect(()=>setBroken(false),[profile?.photo]);
- return <div className={'fighter-portrait portrait-'+side+(profile?.photoKind==='official'?' official-portrait':'')}><div className="portrait-light"/>{profile?.photo&&!broken?<img src={profile.photo} alt={name} referrerPolicy="no-referrer" onError={()=>setBroken(true)}/>:<div className="portrait-placeholder"><strong>{initials(name)}</strong><span>{name==='TBA'?'Opponent TBA':''}</span></div>}<div className="portrait-caption"><b>{name}</b>{profile?.photo&&!broken&&<a href={profile.photoPage} target="_blank" rel="noreferrer" title={profile.credit+' · '+profile.license}>{profile.credit} · {profile.license}</a>}</div></div>
+ return <div className={'fighter-portrait portrait-'+side+(profile?.photoKind==='official'?' official-portrait':'')}><div className="portrait-light"/>{profile?.photo&&!broken?<img src={assetUrl(profile.photo)} alt={name} referrerPolicy="no-referrer" onError={()=>setBroken(true)}/>:<div className="portrait-placeholder"><strong>{initials(name)}</strong><span>{name==='TBA'?'Opponent TBA':''}</span></div>}<div className="portrait-caption"><b>{name}</b>{profile?.photo&&!broken&&<a href={profile.photoPage} target="_blank" rel="noreferrer" title={profile.credit+' · '+profile.license}>{profile.credit} · {profile.license}</a>}</div></div>
 }
-export function MatchupThumbs({fight}:{fight:Fight}){const [a,b]=[knownProfile(fight.a),knownProfile(fight.b)];if(!a?.photo&&!b?.photo)return null;return <span className="matchup-thumbs" aria-hidden="true">{[a,b].map((p,i)=><span key={i}>{p?.photo&&<img src={p.photo} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>}</span>)}</span>}
+export function MatchupThumbs({fight}:{fight:Fight}){const [a,b]=[knownProfile(fight.a),knownProfile(fight.b)];if(!a?.photo&&!b?.photo)return null;return <span className="matchup-thumbs" aria-hidden="true">{[a,b].map((p,i)=><span key={i}>{p?.photo&&<img src={assetUrl(p.photo)} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden'}}/>}</span>)}</span>}
 export function MatchupArt({fight,sport}:{fight:Fight;sport?:Event["sport"]}){
  const [a,b]=useProfiles(fight,sport);return <div className="matchup-art"><Portrait name={fight.a} profile={a} side="a"/><div className="matchup-vs">VS</div><Portrait name={fight.b} profile={b} side="b"/></div>
 }

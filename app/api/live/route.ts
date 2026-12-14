@@ -17,7 +17,7 @@ const read=async():Promise<LiveFeed>=>{
 export async function GET(){
  const now=Date.now();
  const ttl=last?.feed.bouts.length?15000:60000;
- if(last&&now-last.at<ttl)return Response.json(last.feed,{headers:{'Cache-Control':'private, no-store'}});
+ if(last&&now-last.at<ttl)return Response.json(last.feed,{headers:{'Access-Control-Allow-Origin':'https://bsborden96.github.io','Cache-Control':'private, no-store'}});
  if(!pending)pending=read().then(feed=>{last={at:Date.now(),feed};return feed}).finally(()=>{pending=undefined});
- return Response.json(await pending,{headers:{'Cache-Control':'private, no-store'}});
+ return Response.json(await pending,{headers:{'Access-Control-Allow-Origin':'https://bsborden96.github.io','Cache-Control':'private, no-store'}});
 }

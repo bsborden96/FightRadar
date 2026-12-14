@@ -2,7 +2,7 @@
 
 FightRadar is an independent UFC and major professional boxing tracker.
 
-**[Open FightRadar](https://fightradar-hq.spbgxrmpnk.chatgpt.site)**
+**[Open FightRadar](https://bsborden96.github.io/FightRadar/)**
 
 ## Features
 
@@ -22,7 +22,7 @@ npm run install:ci
 npm run dev
 ```
 
-Use `npm run build` to build the application and `npm start` to serve the built Worker locally. The app depends on server-side API routes, so deploying only static files to GitHub Pages does not provide the full experience.
+Use `npm run build` to build the application and `npm start` to serve the built Worker locally. The app depends on server-side API routes, so the GitHub Pages frontend uses the separately hosted public JSON API. To rebuild the frontend run `npx vite build --config vite.pages.config.ts` and publish `pages-dist/` to the `gh-pages` branch. Data updates independently of the frontend.
 
 See [bot/README.md](bot/README.md) for the Discord bot configuration. Do not commit Discord tokens or other credentials.
 

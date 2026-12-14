@@ -77,5 +77,5 @@ async function fetchProfile(name:string,sport:string):Promise<Profile>{
 export async function GET(req:Request){
  const params=new URL(req.url).searchParams;const sport=params.get('sport')==='UFC'?'UFC':'BOXING';const names=(params.get('names')||'').split('|').filter(x=>x.length>0&&x.length<=85&&/^[\p{L}\p{M}\p{N} .’'\-]+$/u.test(x)).slice(0,2);
  const profiles=await Promise.all(names.map(async name=>{const k=sport+':'+clean(name),old=cache.get(k);if(old&&Date.now()-old.at<6*3600000)return old.value;const value=await fetchProfile(name,sport);if(cache.size>500)cache.clear();cache.set(k,{at:Date.now(),value});return value}));
- return Response.json({profiles},{headers:{'Cache-Control':'private, max-age=600'}});
+ return Response.json({profiles},{headers:{'Access-Control-Allow-Origin':'https://bsborden96.github.io','Cache-Control':'private, max-age=600'}});
 }
