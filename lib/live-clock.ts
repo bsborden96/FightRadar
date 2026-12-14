@@ -1,4 +1,4 @@
-export type LiveBout={a:string;b:string;round:number|null;clock:string|null;lagSeconds:number|null;status:string};
+export type LiveBout={a:string;b:string;round:number|null;clock:string|null;lagSeconds:number|null;status:string;stats?:{label:string;a:string;b:string}[]};
 export type LiveFeed={configured:boolean;state?:'checking'|'connected'|'unavailable';source?:string;bouts:LiveBout[];updatedAt?:string;message?:string;boxing?:'unavailable'};
 const validRound=(n:unknown):n is number=>typeof n==='number'&&Number.isInteger(n)&&n>0&&n<=5;
 const validClock=(v:unknown):v is string=>typeof v==='string'&&/^(?:[0-4]:[0-5]\d|5:00)$/.test(v);
@@ -15,7 +15,11 @@ export function parseScoreboard(data:any):LiveBout[]{
    const [a,b]=Array.isArray(c.competitors)?c.competitors.map((x:any)=>x.athlete?.displayName||x.athlete?.fullName):[];
    if(typeof a!=='string'||typeof b!=='string'||!a.trim()||!b.trim())continue;
    const round=validRound(s.period)?s.period:null;
-   bouts.push({a,b,round,clock:round!==null&&validClock(s.displayClock)?s.displayClock:null,lagSeconds:null,status:'live'});
+   const statKeys:Record<string,string>={significantstrikes:'Significant strikes',totalstrikes:'Total strikes',takedowns:'Takedowns',knockdowns:'Knockdowns',submissionattempts:'Submission attempts'};
+   const readStats=(x:any)=>new Map<string,string>((Array.isArray(x.statistics)?x.statistics:[]).flatMap((v:any)=>{const key=String(v.name||v.abbreviation||'').toLowerCase().replace(/[^a-z]/g,'');const value=String(v.displayValue??v.value??'');return statKeys[key]&&/^\d+(?:[./-]\d+)?(?:%)?$/.test(value)?[[key,value]]:[]}));
+   const x=readStats(c.competitors[0]),y=readStats(c.competitors[1]);
+   const stats=[...x].filter(([k])=>y.has(k)).map(([k,v])=>({label:statKeys[k],a:v,b:y.get(k)!}));
+   bouts.push({a,b,round,stats,clock:round!==null&&validClock(s.displayClock)?s.displayClock:null,lagSeconds:null,status:'live'});
   }
  }
  return bouts;
