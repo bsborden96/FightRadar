@@ -1,12 +1,34 @@
-# Sites Vinext starter
+# FightRadar
 
-Edit `app/page.tsx` to get started. The shadcn/ui components under `components/ui/` are ready to use with Tailwind. Vinext serves the app through the Worker in `worker/index.ts`. The starter needs Node.js 22.13 or newer.
+FightRadar is an independent UFC and major professional boxing tracker.
 
-With the Sites plugin, use its setup, install, build, and publish workflow. For standalone development, run these commands from the project root.
+**[Open FightRadar](https://fightradar-hq.spbgxrmpnk.chatgpt.site)**
+
+## Features
+
+- Upcoming fights, event cards, calendar and results.
+- Fighter profiles, career records, tale of the tape and professional rankings.
+- Championship, interim, vacant and unification title indicators.
+- Automatic fighter-specific event colors.
+- UFC round updates when live data is available.
+- Discord bot starter in `bot/`.
+
+## Development
+
+Requires Node.js 22.13+ and npm.
 
 ```sh
 npm run install:ci
 npm run dev
 ```
 
-Run `npm run build` to produce `dist/server/index.js` and copy the hosting manifest into `dist/.openai/`. Run `npm start` to serve the built Worker locally. Edit `.openai/hosting.json` in source when configuring the Site.
+Use `npm run build` to build the application and `npm start` to serve the built Worker locally. The app depends on server-side API routes, so deploying only static files to GitHub Pages does not provide the full experience.
+
+See [bot/README.md](bot/README.md) for the Discord bot configuration. Do not commit Discord tokens or other credentials.
+
+## Data and availability
+
+Schedules, records, rankings and results depend on the available source feeds and may be incomplete or delayed. Boxing round clocks are not currently connected. Discord bot hosting and activation require separate configuration.
+
+FightRadar is not affiliated with the UFC, boxing sanctioning bodies, or promoters. Fighter photos and third-party data retain their respective owners' rights; photo credits appear in the application. Public access to this repository does not grant a license to third-party material. No open-source license has been selected.
+
