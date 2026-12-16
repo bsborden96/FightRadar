@@ -1,11 +1,12 @@
 import {accountAuth,accountDTO,bindings,clean,cors,db,digest,random,reply,secretValid,uid,validId,type Account} from '@/lib/social-server';
+import {isForumTopic} from '@/lib/forum-topics';
 export const dynamic='force-dynamic';
 export async function OPTIONS(){return new Response(null,{status:204,headers:cors})}
 const publicFields='a.member id,a.handle,m.name,a.bio,a.avatar,a.favorites,a.created';
 const blocked='NOT EXISTS(SELECT 1 FROM fan_relations r WHERE r.kind=\'block\' AND ((r.source=? AND r.target=a.member) OR (r.target=? AND r.source=a.member)))';
 const profileSql='SELECT '+publicFields+' FROM fan_accounts a JOIN fan_members m ON m.id=a.member WHERE a.suspended=0';
 const getAccount=async(id:string)=>db().prepare('SELECT a.member,a.handle,m.name,a.bio,a.avatar,a.role,a.suspended,a.favorites FROM fan_accounts a JOIN fan_members m ON m.id=a.member WHERE a.member=?').bind(id).first<Account>();
-const channelOK=(s:unknown):s is string=>typeof s==='string'&&(s==='general'||/^fight:(UFC|BOXING):\d{4}-\d{2}-\d{2}:[a-z0-9]+:[a-z0-9]+$/.test(s)||/^live:[a-zA-Z0-9_-]{1,160}$/.test(s))&&s.length<=250;
+const channelOK=(s:unknown):s is string=>typeof s==='string'&&(isForumTopic(s)||/^fight:(UFC|BOXING):\d{4}-\d{2}-\d{2}:[a-z0-9]+:[a-z0-9]+$/.test(s)||/^live:[a-zA-Z0-9_-]{1,160}$/.test(s))&&s.length<=250;
 const canInteract=async(a:string,b:string)=>!(await db().prepare("SELECT 1 FROM fan_relations WHERE kind='block' AND ((source=? AND target=?) OR (source=? AND target=?))").bind(a,b,b,a).first());
 export async function GET(req:Request){
  try{const p=new URL(req.url).searchParams;if(p.has('authConfig'))return reply({enabled:!!bindings.FR_FIREBASE_API_KEY&&!!bindings.FR_FIREBASE_PROJECT_ID,apiKey:bindings.FR_FIREBASE_API_KEY||null});const avatar=p.get('avatar');if(avatar&&validId(avatar)){const row=await db().prepare('SELECT avatar FROM fan_accounts WHERE member=? AND suspended=0').bind(avatar).first<{avatar:string}>();if(!row?.avatar)return new Response(null,{status:404,headers:cors});const file=await bindings.BUCKET.get(row.avatar);if(!file)return new Response(null,{status:404,headers:cors});return new Response(file.body,{headers:{...cors,'Content-Type':file.httpMetadata?.contentType||'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'public,max-age=60'}})}
