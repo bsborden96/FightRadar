@@ -9,6 +9,7 @@ import {MatchupArt,MatchupThumbs,TaleOfTape,FightNight,RoundTrack,type LiveFeed}
 import {ChampionshipBadge} from '@/components/championship';
 import {championship} from '@/lib/championship';
 import {Explore,Fighters,Champions,FightWeek,News,Scorecards,Predictions,ScorecardPanel,FanActivity} from '@/components/fan-hub';
+import {DiscordPublic} from '@/components/discord-setup';
 import {SocialHub,AccountBridge,AccountProfile,AdminDashboard,AdminNav} from '@/components/social-hub';
 import {CommunityHub,FighterLab,Divisions,WatchHistory,Pickem,Countdown} from '@/components/fan-extensions';
 import {useFavorites} from '@/hooks/use-fan-storage';
@@ -123,7 +124,7 @@ export default function Home(){
  {view==='Divisions'&&<Divisions {...fanProps}/>}
  {view==='Watch History'&&<WatchHistory {...fanProps}/>}
  {installHelp&&<div className="fr-install-help" role="dialog" aria-label="Install FightRadar"><div><button className="icon-button" onClick={()=>setInstallHelp(false)} aria-label="Close install instructions"><X/></button><h2>Install FightRadar</h2><p>iPhone or iPad: in Safari, tap Share, then Add to Home Screen.</p><p>Android: open Chrome’s menu and tap Install app or Add to Home screen.</p><button className="primary" onClick={()=>setInstallHelp(false)}>Done</button></div></div>}
- {view==='More'&&<><div className="fr-page-intro"><div><h1>Discord</h1><p>Fight alerts and results.</p></div></div><section className="fr-more-card"><h2>Discord bot</h2><p>Discord bot setup is pending.</p><a className="primary" href={assetUrl("/fightradar-bot.zip")} download><Download size={18}/> Download bot</a><div className="fr-commands">{['/upcoming','/ufc','/boxing','/tonight','/weekend','/fightcard','/results','/subscribe'].map(c=><code key={c}>{c}</code>)}</div></section></>}
+ {view==='More'&&<><div className="fr-page-intro"><div><h1>Discord</h1><p>Fight alerts and results.</p></div></div><DiscordPublic/></>}
  <footer className="fr-footer"><span>FightRadar · Independent combat sports tracker</span>{feedView&&<span>{updatedAt?'Data updated: '+new Date(updatedAt).toLocaleString('en-US',{timeZone:tz}):'Schedule preview'}</span>}</footer>
  </main><nav className="fr-bottom-nav" aria-label="Mobile navigation">{mobileNav.map(n=><button key={n.name} className={currentSection===n.name?'active':''} aria-current={view===n.name?'page':currentSection===n.name?'location':undefined} onClick={()=>go(n.name)}><n.icon size={21}/><span>{n.short}</span>{n.name==='Following'&&saved.length>0&&<i/>}</button>)}</nav>
  {selected&&<Detail key={selected.id+"-"+(scoreIndex??"card")} e={maskEvent(selected)} initialScoreIndex={scoreIndex} spoilers={spoilers} tz={tz} now={now} saved={saved.includes(selected.id)} onSave={()=>toggle(selected.id)} onClose={close} live={live}/>}
