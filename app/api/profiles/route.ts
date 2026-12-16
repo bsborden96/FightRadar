@@ -15,7 +15,7 @@ const grab=(html:string,re:RegExp)=>strip(html.match(re)?.[1]||'');
 async function officialUfc(name:string,seed?:Profile):Promise<Profile|undefined>{
  const slug=aliases[clean(name)]||name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  if(!slug)return;
- const page='https://www.ufc.com/athlete/'+slug;
+ const page=seed?.page?.startsWith('https://www.ufc.com/athlete/')?seed.page:'https://www.ufc.com/athlete/'+slug;
  try{
   const raw=await readText(page),actual=grab(raw,/class="hero-profile__name"[^>]*>([\s\S]*?)<\/h1>/);
   if(clean(actual)!==clean(name)&&!(aliases[clean(name)]&&clean(actual).startsWith(clean(name))))return;

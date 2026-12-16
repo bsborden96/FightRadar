@@ -1,0 +1,4053 @@
+[
+  {
+    "name": "Aaron Pico",
+    "record": "15-5-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Abdul Hussein",
+    "record": "17-2-0",
+    "nickname": "Abba",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Abdul-Kareem Al-Selwady",
+    "record": "16-4-0",
+    "nickname": "Pride of Palestine",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Abdul-Rakhman Yakhyaev",
+    "record": "11-0-0",
+    "nickname": "Hunter",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Abubakar Vagaev",
+    "record": "26-4-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Abusupiyan Magomedov",
+    "record": "30-7-1",
+    "nickname": "Abus",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Adam Darby",
+    "record": "8-1-0",
+    "nickname": "The Plank"
+  },
+  {
+    "name": "Adam Livingston",
+    "record": "8-1-0",
+    "nickname": "Bomb"
+  },
+  {
+    "name": "Adama Diop",
+    "record": "7-1-0",
+    "nickname": "Blindé"
+  },
+  {
+    "name": "Adrián Luna Martinetti",
+    "record": "17-1-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Adrian Yañez",
+    "record": "18-6-1",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Aiemann Zahabi",
+    "record": "14-3-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Aieza Ramos Bertolso",
+    "record": "8-0-0"
+  },
+  {
+    "name": "Ailín Pérez",
+    "record": "14-2-0",
+    "nickname": "Fiona",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Akbar Abdullaev",
+    "record": "14-1-0",
+    "nickname": "Bakal",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Alateng Heili",
+    "record": "18-11-2",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Alberto Montes",
+    "record": "12-2-0",
+    "nickname": "The Promise",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Alden Coria",
+    "record": "13-4-0",
+    "noContests": 1,
+    "nickname": "Cobra",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Aleksandar Rakić",
+    "record": "15-6-0",
+    "nickname": "Rocket",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Aleksandre Topuria",
+    "record": "7-2-0",
+    "nickname": "El Conquistador",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Alessandro Costa",
+    "record": "17-6-0",
+    "nickname": "Nono",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Alex Apodaca",
+    "record": "4-1-0"
+  },
+  {
+    "name": "Alex Pereira",
+    "record": "14-4-0",
+    "nickname": "Poatan",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Alex Perez",
+    "record": "26-11-0",
+    "noContests": 1,
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Alexa Grasso",
+    "record": "18-5-1",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Alexander Hernandez",
+    "record": "19-9-0",
+    "nickname": "The Great / El Gran Chango",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Alexander Poppeck",
+    "record": "21-6-0",
+    "noContests": 1,
+    "nickname": "Ironside",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Alexander Volkanovski",
+    "record": "29-4-0",
+    "nickname": "The Great",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Alexander Volkov",
+    "record": "41-11-0",
+    "nickname": "Drago",
+    "height": "6′ 7″"
+  },
+  {
+    "name": "Alexandre Pantoja",
+    "record": "30-7-0",
+    "nickname": "The Cannibal",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Alexia Thainara",
+    "record": "15-1-0",
+    "nickname": "Burguesinha",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Alibi Idiris",
+    "record": "10-1-0",
+    "noContests": 1,
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Alice Ardelean",
+    "record": "12-7-0",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Alice Pereira",
+    "record": "8-1-0",
+    "nickname": "Golden Girl",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Alik Lorenz",
+    "record": "8-3-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Aljamain Sterling",
+    "record": "26-6-0",
+    "nickname": "Funk Master",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Allen Frye Jr.",
+    "record": "7-1-0",
+    "nickname": "AJ",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Alonzo Menifield",
+    "record": "19-6-1",
+    "nickname": "Atomic",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Alvi Dasuyev",
+    "record": "10-0-0",
+    "nickname": "Spartan"
+  },
+  {
+    "name": "Alvin Hines",
+    "record": "7-2-0",
+    "nickname": "Goozie",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Amanda Lemos",
+    "record": "15-7-1",
+    "nickname": "Amandinha",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Amanda Nunes",
+    "record": "23-6-0",
+    "nickname": "The Lioness",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Amanda Ribas",
+    "record": "12-7-0",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Amir Albazi",
+    "record": "18-3-0",
+    "nickname": "The Prince",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Andre Fili",
+    "record": "26-14-0",
+    "noContests": 1,
+    "nickname": "Touchy",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "André Lima",
+    "record": "12-1-0",
+    "nickname": "Mascote",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Andre Petroski",
+    "record": "14-6-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Andrey Pulyaev",
+    "record": "10-6-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Angel Pacheco",
+    "record": "7-4-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Angela Hill",
+    "record": "20-16-0",
+    "nickname": "Overkill",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Anna Melisano",
+    "record": "6-2-0",
+    "nickname": "Bandana",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Anshul Jubli",
+    "record": "7-2-0",
+    "nickname": "King of Lions",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Ante Delija",
+    "record": "26-8-0",
+    "nickname": "Walking Trouble",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Anthony Hernandez",
+    "record": "15-4-0",
+    "noContests": 1,
+    "nickname": "Fluffy",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Anthony Romero",
+    "record": "7-3-0",
+    "noContests": 1,
+    "nickname": "The Bully",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Anthony Wint",
+    "record": "9-0-0",
+    "nickname": "Bow Down",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Anvarbek Daniyalbekov",
+    "record": "15-1-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Arman Tsarukyan",
+    "record": "24-3-0",
+    "nickname": "The Batman",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Arnold Allen",
+    "record": "21-4-0",
+    "nickname": "Almighty",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Artur Minev",
+    "record": "7-1-0",
+    "nickname": "Headhunter",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Asaf Chopurov",
+    "record": "11-1-0",
+    "nickname": "Honey Badger",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Asu Almabayev",
+    "record": "24-4-0",
+    "nickname": "Zulfikar",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Ateba Gautier",
+    "record": "11-2-0",
+    "nickname": "The Silent Assassin",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Austin Bashi",
+    "record": "15-2-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Austin Vanderford",
+    "record": "13-3-0",
+    "nickname": "The Gentleman",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Axel Sola",
+    "record": "13-1-1",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Azamat Bekoev",
+    "record": "20-5-0",
+    "nickname": "Iron",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Azamat Murzakanov",
+    "record": "16-2-0",
+    "nickname": "The Professional",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Baisangur Susurkaev",
+    "record": "12-0-0",
+    "nickname": "Hunter",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Bassil Hafez",
+    "record": "9-5-1",
+    "nickname": "The Habibi",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Beatriz Mesquita",
+    "record": "9-0-0",
+    "nickname": "The Lady GOAT",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Belal Muhammad",
+    "record": "24-5-0",
+    "noContests": 1,
+    "nickname": "Remember the Name",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Ben Johnston",
+    "record": "5-2-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Beneil Dariush",
+    "record": "23-8-1",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Benoît Saint Denis",
+    "record": "17-4-0",
+    "noContests": 1,
+    "nickname": "God of War",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Bernardo Sopaj",
+    "record": "13-3-0",
+    "nickname": "The Lion King",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Bilal Hasan",
+    "record": "10-1-0",
+    "noContests": 1,
+    "nickname": "The IndoNinja",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Billy Elekana",
+    "record": "10-3-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Billy Quarantillo",
+    "record": "18-8-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Billy Ray Goff",
+    "record": "9-5-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Bo Nickal",
+    "record": "9-1-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Bogdan Grad",
+    "record": "16-4-0",
+    "nickname": "The Unleashed",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Bogdan Guskov",
+    "record": "18-4-1",
+    "nickname": "Czarevitch",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Bolaji Oki",
+    "record": "10-5-0",
+    "nickname": "The Zulu Warrior",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Borislav Nikolić",
+    "record": "17-2-0",
+    "nickname": "Zombee",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Brad Tavares",
+    "record": "21-12-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Brady Hiestand",
+    "record": "9-2-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Brando Peričić",
+    "record": "7-1-0",
+    "nickname": "The Balkan Bear",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Brandon Moreno",
+    "record": "25-10-2",
+    "nickname": "The Assassin Baby",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Brandon Royval",
+    "record": "18-9-0",
+    "nickname": "Raw Dawg",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Brendan Allen",
+    "record": "28-7-0",
+    "nickname": "All In",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Brendson Ribeiro",
+    "record": "18-11-0",
+    "noContests": 1,
+    "nickname": "The Gorilla",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Bruce Whitehead",
+    "record": "8-3-0",
+    "nickname": "The Goose",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Brunno Ferreira",
+    "record": "15-5-0",
+    "nickname": "The Hulk",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Bruno Gustavo da Silva",
+    "record": "15-10-2",
+    "noContests": 1,
+    "nickname": "Bulldog",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Bryce Mitchell",
+    "record": "19-3-0",
+    "nickname": "Thug Nasty",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Caio Borralho",
+    "record": "19-2-0",
+    "noContests": 1,
+    "nickname": "The Natural",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Callum Connor",
+    "record": "8-1-0",
+    "nickname": "007"
+  },
+  {
+    "name": "Calvin Kattar",
+    "record": "23-9-0",
+    "nickname": "The Boston Finisher",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Cameron Nelson",
+    "record": "8-1-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Cameron Rowston",
+    "record": "15-4-0",
+    "nickname": "Battle Giraffe",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Cameron Saaiman",
+    "record": "9-3-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Carli Judice",
+    "record": "7-2-0",
+    "nickname": "Crispy",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Carlos Calderon",
+    "record": "11-5-0",
+    "nickname": "The Chief",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Carlos Diego Ferreira",
+    "record": "20-7-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Carlos Leal",
+    "record": "23-7-0",
+    "nickname": "The Lion",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Carlos Prates",
+    "record": "24-7-0",
+    "nickname": "Carlão",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Carlos Ulberg",
+    "record": "14-1-0",
+    "nickname": "Black Jag",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Carlos Vera",
+    "record": "12-4-0",
+    "nickname": "Pequeno",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Carol Foro",
+    "record": "10-1-0",
+    "nickname": "Anabelle",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Casey O'Neill",
+    "record": "13-2-0",
+    "nickname": "King",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "César Almeida",
+    "record": "8-3-0",
+    "nickname": "Cesinha",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Cezary Oleksiejczuk",
+    "record": "17-3-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Chad Anheliger",
+    "record": "13-9-0",
+    "nickname": "The Monster",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Charles Johnson",
+    "record": "20-10-0",
+    "nickname": "InnerG",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Charles Jourdain",
+    "record": "18-9-1",
+    "nickname": "Air",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Charles Oliveira",
+    "record": "37-12-0",
+    "noContests": 1,
+    "nickname": "Do Bronx",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Charles Radtke",
+    "record": "12-6-0",
+    "nickname": "Chuck Buffalo",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Charlie Campbell",
+    "record": "9-3-0",
+    "nickname": "The Cannibel",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Chase Hooper",
+    "record": "17-5-1",
+    "noContests": 1,
+    "nickname": "The Dream",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Chelsea Chandler",
+    "record": "8-4-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Chepe Mariscal",
+    "record": "18-7-0",
+    "nickname": "Machine Gun",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Chidi Njokuani",
+    "record": "26-12-0",
+    "noContests": 1,
+    "nickname": "Chidi Bang Bang",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Choi Dong-hun",
+    "record": "9-0-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Choi Doo-ho",
+    "record": "17-5-1",
+    "nickname": "The Korean Superboy",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Chris Curtis",
+    "record": "32-13-0",
+    "noContests": 1,
+    "nickname": "The Action Man",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Chris Duncan",
+    "record": "16-2-0",
+    "nickname": "The Problem",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Chris Gutiérrez",
+    "record": "22-8-2",
+    "nickname": "El Guapo",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Chris Padilla",
+    "record": "18-6-1",
+    "noContests": 1,
+    "nickname": "Taco",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Christian Edwards",
+    "record": "9-5-0",
+    "nickname": "Pain",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Christian Leroy Duncan",
+    "record": "15-3-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Christian Natividad",
+    "record": "10-0-0",
+    "nickname": "The Hawaiian Punch"
+  },
+  {
+    "name": "Christian Rodriguez",
+    "record": "13-4-0",
+    "nickname": "CeeRod",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Christopher Alvidrez",
+    "record": "7-1-0",
+    "nickname": "The Newborn"
+  },
+  {
+    "name": "Christopher Ewert",
+    "record": "9-3-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Ciryl Gane",
+    "record": "14-2-0",
+    "noContests": 1,
+    "nickname": "Bon Gamin",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Claudio Puelles",
+    "record": "12-5-0",
+    "nickname": "Prince of Peru",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Clayton Carpenter",
+    "record": "8-3-0",
+    "nickname": "Concrete",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Cody Brundage",
+    "record": "12-9-1",
+    "noContests": 1,
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Cody Chovancek",
+    "record": "9-1-0",
+    "nickname": "The Best Fisherman in MMA",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Cody Durden",
+    "record": "19-11-1",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Cody Garbrandt",
+    "record": "15-8-0",
+    "nickname": "No Love",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Cody Haddon",
+    "record": "10-1-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Colby Thicknesse",
+    "record": "10-1-0",
+    "nickname": "Slickness",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Conor McGregor",
+    "record": "22-7-0",
+    "nickname": "Notorious",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Cory Sandhagen",
+    "record": "18-7-0",
+    "nickname": "The Sandman",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Cristian Pérez",
+    "record": "16-2-0",
+    "nickname": "Puas",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Cristian Quiñónez",
+    "record": "19-5-0",
+    "nickname": "Problema",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Curtis Blaydes",
+    "record": "20-6-0",
+    "noContests": 1,
+    "nickname": "Razor",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Da'Mon Blackshear",
+    "record": "17-8-1",
+    "nickname": "Da Monster",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Dagiisuren Chagnaadorj",
+    "record": "12-2-0"
+  },
+  {
+    "name": "Dakota Hope",
+    "record": "12-2-0",
+    "nickname": "Huracán",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Damian Pinas",
+    "record": "12-1-0",
+    "nickname": "The Baba Yaga",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Damian Piwowarczyk",
+    "record": "12-4-0",
+    "nickname": "Damsyn"
+  },
+  {
+    "name": "Damian Rzepecki",
+    "record": "10-1-0",
+    "nickname": "The Butcher",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Damien Anderson",
+    "record": "5-1-0",
+    "nickname": "Demon Hands",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Damir Hadžović",
+    "record": "14-8-0",
+    "nickname": "The Bosnian Bomber",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Dan Hooker",
+    "record": "25-15-0",
+    "nickname": "The Hangman",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Dan Ige",
+    "record": "19-12-0",
+    "nickname": "100 Grand",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Daniel Rodriguez",
+    "record": "20-6-0",
+    "nickname": "D-Rod",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Daniel Santos",
+    "record": "14-3-0",
+    "nickname": "Willycat",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Daniel Zellhuber",
+    "record": "15-4-0",
+    "nickname": "Golden Boy",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Daniil Donchenko",
+    "record": "15-2-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Danny Silva",
+    "record": "11-2-0",
+    "nickname": "El Puma",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Darrius Flowers",
+    "record": "13-9-1",
+    "nickname": "Beast Mode",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Darya Zheleznyakova",
+    "record": "10-4-0",
+    "nickname": "Iron Lady",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Davey Grant",
+    "record": "18-9-0",
+    "nickname": "Dangerous",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "David Martínez",
+    "record": "15-1-0",
+    "nickname": "Black Spartan",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "David Onama",
+    "record": "14-3-0",
+    "nickname": "Silent Assassin",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Deiveson Figueiredo",
+    "record": "25-8-1",
+    "nickname": "Deus da Guerra",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Delphine Benouaich",
+    "record": "8-2-0",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Denise Gomes",
+    "record": "13-3-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Denzel Freeman",
+    "record": "7-2-0",
+    "nickname": "Luke Fox",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Derrick Lewis",
+    "record": "28-14-0",
+    "noContests": 1,
+    "nickname": "The Black Beast",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Diego Lopes",
+    "record": "29-8-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Ding Meng",
+    "record": "35-11-0",
+    "nickname": "The Ruthless Assassin",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Dione Barbosa",
+    "record": "10-4-0",
+    "nickname": "The Witch",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Diyar Nurgozhay",
+    "record": "13-2-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Djorden Santos",
+    "record": "11-4-0",
+    "nickname": "Shakur",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Dom Mar Fan",
+    "record": "10-3-0",
+    "nickname": "Street Buddha",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Dominick Reyes",
+    "record": "17-5-0",
+    "nickname": "The Devastator",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Donte Johnson",
+    "record": "9-1-0",
+    "nickname": "Lockjaw",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Douglas da Lapa",
+    "record": "7-0-0",
+    "nickname": "Robozinho"
+  },
+  {
+    "name": "Drakkar Klose",
+    "record": "16-4-1",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Drew Dober",
+    "record": "29-16-0",
+    "noContests": 1,
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Dricus du Plessis",
+    "record": "24-3-0",
+    "nickname": "Stillknocks",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Duško Todorović",
+    "record": "13-7-0",
+    "nickname": "Thunder",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Dustin Jacoby",
+    "record": "22-9-1",
+    "nickname": "The Hanyak",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Dustin Stoltzfus",
+    "record": "17-8-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Édgar Cháirez",
+    "record": "14-7-0",
+    "nickname": "Pitbull",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Edmen Shahbazyan",
+    "record": "17-6-0",
+    "nickname": "The Golden Boy",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Eduarda Moura",
+    "record": "12-3-0",
+    "nickname": "Ronda",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Eduardo Henrique",
+    "record": "15-3-0",
+    "nickname": "Chapolin",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Elijah Smith",
+    "record": "11-1-0",
+    "nickname": "Swift",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Elise Reed",
+    "record": "8-6-0",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Elisha Ellison",
+    "record": "5-3-0",
+    "nickname": "Snack Panther",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Elves Brener",
+    "record": "18-6-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Eric McConico",
+    "record": "11-5-1",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Eric Nolan",
+    "record": "9-5-0",
+    "nickname": "Night Time",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Erin Blanchfield",
+    "record": "14-3-0",
+    "nickname": "Cold Blooded",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Ernesta Kareckaitė",
+    "record": "6-2-2",
+    "nickname": "Heavy-Handed",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Esteban Ribovics",
+    "record": "17-3-0",
+    "nickname": "Gringo",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Ethyn Ewing",
+    "record": "11-2-0",
+    "nickname": "The Professor Finesser",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Evan Elder",
+    "record": "11-2-0",
+    "nickname": "The Phenom",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Ezra Elliott",
+    "record": "8-0-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Fabià Sintes",
+    "record": "12-3-0",
+    "nickname": "El Potro Menorquin",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Farès Ziam",
+    "record": "18-6-0",
+    "nickname": "Smile Killer",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Farman Hasanov",
+    "record": "5-1-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Fatima Kline",
+    "record": "10-1-0",
+    "nickname": "The Archangel",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Felipe Franco",
+    "record": "11-3-0",
+    "nickname": "Negao",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Felipe Lima",
+    "record": "15-2-0",
+    "nickname": "D'Ouro",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Fernando Padilla",
+    "record": "16-6-0",
+    "nickname": "El Valiente",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Francesco Nuzzi",
+    "record": "12-2-0",
+    "noContests": 2,
+    "nickname": "Berserker",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Francis Marshall",
+    "record": "10-4-0",
+    "nickname": "Fire",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Francisco Prado",
+    "record": "13-5-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Gable Steveson",
+    "record": "4-1-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Gabriel Bonfim",
+    "record": "19-1-0",
+    "nickname": "Marretinha",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Gabriel Green",
+    "record": "12-5-0",
+    "nickname": "Gifted",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Gabriel Lorenço",
+    "record": "8-2-0",
+    "nickname": "Black Mamba",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Gabriel Santos",
+    "record": "12-3-0",
+    "nickname": "Mosquitinho",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Gabriella Fernandes",
+    "record": "11-5-0",
+    "nickname": "Gabi",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Gastón Bolaños",
+    "record": "9-5-0",
+    "nickname": "The Dreamkiller",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Gauge Young",
+    "record": "13-4-0",
+    "nickname": "Gee Money",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Geoff Neal",
+    "record": "16-8-0",
+    "nickname": "Handz of Steel",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "George Mangos",
+    "record": "10-1-0"
+  },
+  {
+    "name": "George Staines",
+    "record": "9-0-0",
+    "nickname": "Saint"
+  },
+  {
+    "name": "Gianni Vázquez",
+    "record": "14-7-0",
+    "nickname": "Kriptonita",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Gilbert Urbina",
+    "record": "8-4-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Gillian Robertson",
+    "record": "17-9-0",
+    "nickname": "The Savage",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Giovanna Canuto",
+    "record": "7-2-0",
+    "nickname": "GiGi / Diamond",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Gökhan Saricam",
+    "record": "12-2-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Grant Dawson",
+    "record": "25-3-1",
+    "nickname": "The Prophet",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Gregory Foster",
+    "record": "9-1-0",
+    "nickname": "Punch First"
+  },
+  {
+    "name": "Gregory Rodrigues",
+    "record": "20-6-0",
+    "nickname": "Robocop",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Guilherme Pat",
+    "record": "6-2-0",
+    "nickname": "Kong",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Guilherme Uriel",
+    "record": "8-2-0",
+    "nickname": "Urso"
+  },
+  {
+    "name": "Gunnar Nelson",
+    "record": "19-6-1",
+    "nickname": "Gunni",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Harry Hardwick",
+    "record": "13-5-1",
+    "nickname": "Houdini",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Hecher Sosa",
+    "record": "14-2-0",
+    "nickname": "Guanche Warrior",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Hector Santiago",
+    "record": "7-1-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Hyder Amil",
+    "record": "11-3-0",
+    "nickname": "The Hurricane",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Ian Escuza",
+    "record": "8-0-0",
+    "nickname": "El Especimen"
+  },
+  {
+    "name": "Ian Machado Garry",
+    "record": "18-2-0",
+    "nickname": "The Future",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Iasmin Lucindo",
+    "record": "19-6-0",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "İbo Aslan",
+    "record": "14-4-0",
+    "nickname": "The Last Ottoman",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Ignacio Bahamondes",
+    "record": "18-7-0",
+    "nickname": "La Jaula",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Igor Cavalcanti",
+    "record": "14-2-0",
+    "nickname": "Jacaré"
+  },
+  {
+    "name": "Ikram Aliskerov",
+    "record": "19-2-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Ilia Topuria",
+    "record": "17-1-0",
+    "nickname": "El Matador",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Ilimbek Akylbek Uulu",
+    "record": "10-3-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Imanol Rodríguez",
+    "record": "8-0-0",
+    "nickname": "Himan",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Ion Cuțelaba",
+    "record": "20-13-1",
+    "noContests": 1,
+    "nickname": "The Hulk",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Isaac Moreno",
+    "record": "9-0-0",
+    "nickname": "Primetime"
+  },
+  {
+    "name": "Isaac Thomson",
+    "record": "9-3-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Islam Dulatov",
+    "record": "12-2-0",
+    "nickname": "The Ripper",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Islam Makhachev",
+    "record": "29-1-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Ismail Naurdiev",
+    "record": "26-8-0",
+    "nickname": "The Austrian Wonderboy",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Israel Adesanya",
+    "record": "24-7-0",
+    "nickname": "The Last Stylebender",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Ivan Gnizditskiy",
+    "record": "7-1-0",
+    "nickname": "Samurai",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Iwo Baraniewski",
+    "record": "9-1-0",
+    "nickname": "Rudy",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Jack Della Maddalena",
+    "record": "18-4-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Jack Hermansson",
+    "record": "24-10-0",
+    "nickname": "The Joker",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Jack Jenkins",
+    "record": "14-5-0",
+    "nickname": "Phar",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Jackson McVey",
+    "record": "8-2-0",
+    "nickname": "The Moose",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Jacob Malkoun",
+    "record": "10-4-0",
+    "nickname": "Mamba",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Jacobe Smith",
+    "record": "14-0-0",
+    "nickname": "Cobe",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Jacqueline Cavalcanti",
+    "record": "10-3-0",
+    "nickname": "The Nightmare",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Jaden Ortega",
+    "record": "6-1-0"
+  },
+  {
+    "name": "Jafel Filho",
+    "record": "18-5-0",
+    "nickname": "Pastor",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Jai Herbert",
+    "record": "15-6-1",
+    "nickname": "The Black Country Banger",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Jake Matthews",
+    "record": "23-9-0",
+    "nickname": "The Celtic Kid",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Jakub Wikłacz",
+    "record": "18-3-2",
+    "nickname": "Masa",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Jalin Turner",
+    "record": "16-9-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Jamahal Hill",
+    "record": "13-3-0",
+    "noContests": 1,
+    "nickname": "Sweet Dreams",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Jamall Emmers",
+    "record": "23-8-0",
+    "nickname": "Pretty Boy",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Jamey-Lyn Horth",
+    "record": "10-3-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Jamie Siraj",
+    "record": "14-4-0",
+    "nickname": "The Gremlin",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Jan Błachowicz",
+    "record": "29-12-2",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Jaqueline Amorim",
+    "record": "11-2-0",
+    "nickname": "Jacque",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Jared Cannonier",
+    "record": "18-11-0",
+    "nickname": "Tha Killa Gorilla",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Jared Gordon",
+    "record": "22-10-0",
+    "noContests": 1,
+    "nickname": "Flash",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Jasmine Jasudavicius",
+    "record": "16-4-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Javad Mahjoub",
+    "record": "5-1-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Javier Reyes",
+    "record": "23-6-0",
+    "nickname": "Blair",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Jean Matsumoto",
+    "record": "18-2-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Jean Silva",
+    "record": "18-3-0",
+    "nickname": "Lord",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Jean-Paul Lebosnoyani",
+    "record": "12-2-0",
+    "nickname": "Mufasa",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Jefferson Nascimento",
+    "record": "13-1-0",
+    "nickname": "Toddynho",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Jeisla Chaves",
+    "record": "8-1-0",
+    "nickname": "A Braba",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Jeremiah Wells",
+    "record": "14-4-1",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Jeremy Stephens",
+    "record": "29-23-0",
+    "noContests": 1,
+    "nickname": "Lil Heathen",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Jéssica Andrade",
+    "record": "26-15-0",
+    "nickname": "Bate Estaca",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Jessie Rosas",
+    "record": "8-2-0",
+    "nickname": "Tachidito",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Jhonata Diniz",
+    "record": "9-3-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Ji Niushiyue",
+    "record": "17-4-0",
+    "nickname": "Little King Kong"
+  },
+  {
+    "name": "Jim Miller",
+    "record": "39-20-0",
+    "noContests": 1,
+    "nickname": "A-10",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Jimmy Crute",
+    "record": "14-4-2",
+    "nickname": "The Brute",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Jiří Procházka",
+    "record": "32-7-1",
+    "nickname": "BJP",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "JJ Aldrich",
+    "record": "15-8-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Joanderson Brito",
+    "record": "20-5-1",
+    "nickname": "Tubarão",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Joaquim Silva",
+    "record": "14-5-0",
+    "nickname": "Netto BJJ",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Joaquin Buckley",
+    "record": "21-9-0",
+    "nickname": "New Mansa",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Joe Pyfer",
+    "record": "16-3-0",
+    "nickname": "Bodybagz",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Joel Álvarez",
+    "record": "23-5-0",
+    "nickname": "El Fenomeno",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Joel Faglier",
+    "record": "7-0-0",
+    "nickname": "The Sniper",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "John Castañeda",
+    "record": "21-9-1",
+    "nickname": "Sexi Mexi",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "John Garza",
+    "record": "7-2-0",
+    "nickname": "Mowgli",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "John Mitchell",
+    "record": "12-3-0",
+    "nickname": "The Cork Horse",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "John Yannis",
+    "record": "11-5-0",
+    "nickname": "Angel",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Johnny Walker",
+    "record": "24-10-0",
+    "noContests": 1,
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Jonathan Micallef",
+    "record": "10-1-0",
+    "nickname": "The Captain",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Jonny Parsons",
+    "record": "9-4-0",
+    "nickname": "The Sluggernaut",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Jordan Leavitt",
+    "record": "13-4-0",
+    "nickname": "The Monkey King",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Jorge Masvidal",
+    "record": "35-17-0",
+    "nickname": "Gamebred"
+  },
+  {
+    "name": "José Henrique Souza",
+    "record": "10-1-0",
+    "nickname": "Canela",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "José Mauro Delano",
+    "record": "16-4-0",
+    "nickname": "Ze",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "José Miguel Delgado",
+    "record": "12-3-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "José Montanha",
+    "record": "7-1-0",
+    "height": "6′ 6″"
+  },
+  {
+    "name": "José Ochoa",
+    "record": "9-2-0",
+    "nickname": "Kalzifer",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Joselyne Edwards",
+    "record": "18-6-0",
+    "nickname": "La Pantera",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Joseph Kropschot",
+    "record": "10-3-0",
+    "nickname": "The Land Animal",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Joseph Morales",
+    "record": "14-3-0",
+    "nickname": "Bopo",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Josh Emmett",
+    "record": "19-7-0",
+    "nickname": "CC0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Josh Hokit",
+    "record": "10-1-0",
+    "nickname": "The Incredible Hok",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Joshua Van",
+    "record": "18-2-0",
+    "nickname": "The Fearless",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Josiah Harrell",
+    "record": "11-2-0",
+    "nickname": "Muscle Hamster",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Josiane Nunes",
+    "record": "10-4-0",
+    "nickname": "Josi",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Josias Musasa",
+    "record": "8-2-0",
+    "nickname": "The K.O. Wizard",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Jovan Leka",
+    "record": "14-2-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Juan Díaz",
+    "record": "17-1-1",
+    "nickname": "Pegajoso",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Julia Polastri",
+    "record": "15-5-0",
+    "nickname": "The Dragon",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Juliana Miller",
+    "record": "5-4-0",
+    "nickname": "Killer",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Julianna Peña",
+    "record": "12-6-0",
+    "nickname": "The Venezuelan Vixen",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Julien Leblanc",
+    "record": "10-4-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Julius Walker",
+    "record": "8-3-0",
+    "nickname": "Juice Box",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Junior Tafa",
+    "record": "8-6-0",
+    "nickname": "The Juggernaut",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Justin Gaethje",
+    "record": "28-5-0",
+    "nickname": "The Highlight",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Kaan Ofli",
+    "record": "14-4-1",
+    "nickname": "Genghis",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Kai Asakura",
+    "record": "23-6-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Kai Kamaka III",
+    "record": "18-9-1",
+    "nickname": "The Fighting Hawaiian",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Kai Kara-France",
+    "record": "25-12-0",
+    "noContests": 1,
+    "nickname": "Don't Blink",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Kaik Brito",
+    "record": "20-6-0"
+  },
+  {
+    "name": "Kamaru Usman",
+    "record": "21-5-0",
+    "nickname": "The Nigerian Nightmare",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Karine Silva",
+    "record": "20-7-0",
+    "nickname": "Killer",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Karol Rosa",
+    "record": "19-8-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Karolina Kowalkiewicz",
+    "record": "17-9-0",
+    "nickname": "Polish Princess",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Katlyn Cerminara",
+    "record": "19-6-0",
+    "nickname": "Blonde Fighter",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Kauê Fernandes",
+    "record": "11-3-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Kayla Harrison",
+    "record": "20-1-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Keiichiro Nakamura",
+    "record": "8-2-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Kelvin Gastelum",
+    "record": "20-11-0",
+    "noContests": 1,
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Kennedy Freeman",
+    "record": "6-0-0",
+    "nickname": "The Machine 2.0"
+  },
+  {
+    "name": "Kennedy Nzechukwu",
+    "record": "14-7-1",
+    "nickname": "The African Savage",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Ketlen Souza",
+    "record": "17-7-0",
+    "nickname": "Esquentadinha",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Kevin Borjas",
+    "record": "11-6-0",
+    "nickname": "El Gallo Negro",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Kevin Christian",
+    "record": "9-4-0",
+    "height": "6′ 7″"
+  },
+  {
+    "name": "Kevin Holland",
+    "record": "29-15-1",
+    "noContests": 1,
+    "nickname": "Trailblazer",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Kevin Vallejos",
+    "record": "19-1-0",
+    "nickname": "El Chino",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Khalil Rountree Jr.",
+    "record": "14-7-0",
+    "noContests": 1,
+    "nickname": "The War Horse",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Khamzat Chimaev",
+    "record": "15-1-0",
+    "nickname": "Borz",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Khaos Williams",
+    "record": "16-6-0",
+    "nickname": "Khaos The Ox Fighter",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "King Green",
+    "record": "36-19-1",
+    "noContests": 1,
+    "nickname": "King",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Klaudia Syguła",
+    "record": "8-3-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Ko Seok-hyeon",
+    "record": "14-3-0",
+    "nickname": "The Korean Tyson",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Kody Steele",
+    "record": "9-1-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Kurtis Campbell",
+    "record": "9-1-0",
+    "nickname": "The Pink Panther",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Kyle Daukaus",
+    "record": "17-6-0",
+    "noContests": 1,
+    "nickname": "The D'Arce Knight",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Kyle Nelson",
+    "record": "17-8-1",
+    "nickname": "The Monster",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Kyle Prepolec",
+    "record": "18-11-0",
+    "nickname": "Kill Shot",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Kyler Phillips",
+    "record": "12-6-0",
+    "nickname": "The Matrix",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Kyoji Horiguchi",
+    "record": "37-6-0",
+    "noContests": 1,
+    "nickname": "Karate Kid",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Lance Gibson Jr.",
+    "record": "10-2-0",
+    "nickname": "Fearless",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Lawrence Lui",
+    "record": "8-2-0",
+    "nickname": "Lok Yin / Lozza",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Lee Chang-ho",
+    "record": "11-2-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Lee Yi-sak",
+    "record": "8-2-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Leon Edwards",
+    "record": "22-6-0",
+    "noContests": 1,
+    "nickname": "Rocky",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Leon Shahbazyan",
+    "record": "12-6-0",
+    "nickname": "S.O.G.",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Lerone Murphy",
+    "record": "17-1-1",
+    "nickname": "The Miracle",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Lerryan Douglas",
+    "record": "14-6-0",
+    "nickname": "Gunslinger",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Levan Chokheli",
+    "record": "16-3-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Levi Rodrigues Jr.",
+    "record": "5-2-0",
+    "noContests": 1,
+    "nickname": "Baby Monster",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Liu Ce",
+    "record": "4-1-0",
+    "nickname": "The Oriental Dragon",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Loma Lookboonmee",
+    "record": "10-5-0",
+    "height": "5′ 1″"
+  },
+  {
+    "name": "Lone'er Kavanagh",
+    "record": "11-2-0",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Loopy Godinez",
+    "record": "15-6-0",
+    "nickname": "Loopy",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Losene Keita",
+    "record": "17-3-0",
+    "nickname": "Black Panther",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Louie Sutherland",
+    "record": "11-6-0",
+    "nickname": "The Vanilla Gorilla",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Louis Jourdain",
+    "record": "9-4-0",
+    "nickname": "Mad Prince",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Louis Lee Scott",
+    "record": "9-0-0",
+    "nickname": "Lightning"
+  },
+  {
+    "name": "Luana Pinheiro",
+    "record": "11-5-0",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Luana Santos",
+    "record": "12-2-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Lucas Armand",
+    "record": "6-1-0",
+    "nickname": "Do or Die",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Lucas Brennan",
+    "record": "11-3-0",
+    "nickname": "Skywalker",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Lucas Fernando",
+    "record": "15-3-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Lucas Rocha",
+    "record": "18-2-0",
+    "nickname": "Fenomeno",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Lucia Szabová",
+    "record": "11-0-0",
+    "nickname": "Silent Killer",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Ľudovít Klein",
+    "record": "24-6-1",
+    "nickname": "Mr. Highlight",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Luis Felipe Dias",
+    "record": "18-6-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Luis Francischinelli",
+    "record": "7-1-0"
+  },
+  {
+    "name": "Luis Gurule",
+    "record": "12-4-0",
+    "nickname": "Grim",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Luis Hernandez",
+    "record": "9-0-0",
+    "nickname": "The Stache",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Luke Fernandez",
+    "record": "6-1-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Luke Riley",
+    "record": "15-0-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Mackenzie Dern",
+    "record": "17-5-0",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Mackenzie Stiller",
+    "record": "6-2-0",
+    "nickname": "Mack Judo",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Macy Chiasson",
+    "record": "10-7-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Magomed Ankalaev",
+    "record": "22-2-1",
+    "noContests": 1,
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Magomed Tuchalov",
+    "record": "7-0-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Magomed Zaynukov",
+    "record": "8-0-0",
+    "nickname": "Wild Chanco",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Magomedrasul Gasanov",
+    "record": "23-2-0"
+  },
+  {
+    "name": "Maheshate Hayisaer",
+    "record": "12-5-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Mairon Santos",
+    "record": "18-1-0",
+    "nickname": "A Lenda",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Malcolm Wellmaker",
+    "record": "10-4-0",
+    "nickname": "The Machine",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Mandel Nallo",
+    "record": "15-4-0",
+    "nickname": "Mango / Rat Garbage",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Manel Kape",
+    "record": "23-7-0",
+    "nickname": "Starboy",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Manoel Sousa",
+    "record": "15-1-0",
+    "nickname": "Manumito",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Manolo Zecchini",
+    "record": "11-5-0",
+    "nickname": "Angelo Veneziano",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Manon Fiorot",
+    "record": "13-3-0",
+    "nickname": "The Beast",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Mansur Abdul-Malik",
+    "record": "10-2-1",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Mantas Kondratavičius",
+    "record": "9-2-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Manuel Torres",
+    "record": "17-4-0",
+    "nickname": "El Loco",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Marc-André Barriault",
+    "record": "18-10-0",
+    "noContests": 1,
+    "nickname": "Power Bar",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Marcin Tybura",
+    "record": "27-12-0",
+    "nickname": "Tybur",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Márcio Barbosa",
+    "record": "19-2-0",
+    "nickname": "Ticoto",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Marco Tulio",
+    "record": "14-4-0",
+    "nickname": "Matuto",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Marcos Degli",
+    "record": "15-4-0",
+    "nickname": "Tailandês",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Marcus Buchecha",
+    "record": "5-3-1",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Marcus McGhee",
+    "record": "12-2-0",
+    "nickname": "The Maniac",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Marina Spasić",
+    "record": "7-2-0",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Mario Bautista",
+    "record": "18-3-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Mário Pinto",
+    "record": "13-0-0",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Mark Choinski",
+    "record": "7-1-0",
+    "nickname": "The Shark",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Mark Vologdin",
+    "record": "12-5-2",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Marlon Vera",
+    "record": "24-12-1",
+    "nickname": "Chito",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "MarQuel Mederos",
+    "record": "12-1-1",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Martin Kozák",
+    "record": "7-0-0",
+    "nickname": "CEO"
+  },
+  {
+    "name": "Marvin Vettori",
+    "record": "19-11-1",
+    "nickname": "The Italian Dream",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Marwan Rahiki",
+    "record": "9-1-0",
+    "nickname": "Freaky",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Mason Jones",
+    "record": "18-3-0",
+    "noContests": 1,
+    "nickname": "The Dragon",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Mateus Soares",
+    "record": "12-2-0",
+    "nickname": "I'm Ready"
+  },
+  {
+    "name": "Mateusz Gamrot",
+    "record": "26-5-0",
+    "noContests": 1,
+    "nickname": "Gamer",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Mateusz Rębecki",
+    "record": "21-6-0",
+    "nickname": "Chińczyk",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Matheus Camilo",
+    "record": "10-4-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Matt Frevola",
+    "record": "11-6-1",
+    "nickname": "Steamrolla",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Matthieu Letho Duclos",
+    "record": "12-3-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Maurício Ruffy",
+    "record": "14-3-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Max Gimenis",
+    "record": "6-2-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Max Holloway",
+    "record": "28-9-0",
+    "nickname": "Blessed",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Maycee Barber",
+    "record": "15-3-0",
+    "nickname": "The Future",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Mayton Perea",
+    "record": "9-3-0",
+    "nickname": "The Lion"
+  },
+  {
+    "name": "Mehemmedeli Osmanli",
+    "record": "11-3-0",
+    "nickname": "Ineffable",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Melissa Amaya",
+    "record": "8-1-0",
+    "nickname": "Mamba",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Melissa Croden",
+    "record": "8-4-0",
+    "nickname": "Scare",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Melissa Gatto",
+    "record": "9-3-3",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Melissa Mullins",
+    "record": "7-3-0",
+    "nickname": "No Mess",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Melquizael Costa",
+    "record": "27-8-0",
+    "nickname": "The Dalmatian",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Melsik Baghdasaryan",
+    "record": "8-4-0",
+    "nickname": "The Gun",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Meng Bo",
+    "record": "24-8-0"
+  },
+  {
+    "name": "Merab Dvalishvili",
+    "record": "21-6-0",
+    "nickname": "The Machine",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Michael Aljarouj",
+    "record": "13-4-0",
+    "noContests": 2,
+    "nickname": "The Soldier",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Michael Aswell Jr.",
+    "record": "12-5-0",
+    "nickname": "The Texas Kid",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Michael Chandler",
+    "record": "23-11-0",
+    "nickname": "Iron",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Michael Johnson",
+    "record": "24-20-0",
+    "nickname": "The Menace",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Michael Morales",
+    "record": "19-0-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Michael Oliveira",
+    "record": "10-0-0",
+    "nickname": "PQD / The Missile",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Michał Oleksiejczuk",
+    "record": "22-10-0",
+    "noContests": 1,
+    "nickname": "Hussar",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Michelle Montague",
+    "record": "9-0-0",
+    "nickname": "The Wild One",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Mick Parkin",
+    "record": "10-2-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Mickey Gall",
+    "record": "7-8-0",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Miesha Tate",
+    "record": "20-10-0",
+    "nickname": "Cupcake",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Mike Davis",
+    "record": "12-4-0",
+    "nickname": "Beast Boy",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Mike Malott",
+    "record": "15-2-1",
+    "nickname": "Proper",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Mike Perry",
+    "record": "15-9-0",
+    "nickname": "Platinum"
+  },
+  {
+    "name": "Miles Johns",
+    "record": "16-5-0",
+    "noContests": 1,
+    "nickname": "Chapo",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Miloš Janičić",
+    "record": "19-4-0",
+    "nickname": "Cobra",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Miranda Maverick",
+    "record": "15-6-0",
+    "nickname": "Fear The",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Mitch Ramirez",
+    "record": "8-4-0",
+    "nickname": "The Fight Stalker",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Mitch Raposo",
+    "record": "12-2-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Mizuki Inoue",
+    "record": "16-6-0",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Modestas Bukauskas",
+    "record": "21-7-0",
+    "nickname": "The Baltic Gladiator",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Modestino Rodrigues",
+    "record": "8-2-0",
+    "nickname": "The Slanderman",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Montel Jackson",
+    "record": "16-4-0",
+    "nickname": "Quik",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Montserrat Ruiz",
+    "record": "10-5-0",
+    "nickname": "Conejo",
+    "height": "5′ 0″"
+  },
+  {
+    "name": "Morgan Charrière",
+    "record": "21-13-1",
+    "nickname": "The Last Pirate",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Movsar Evloev",
+    "record": "20-1-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Muhammad Saidov",
+    "record": "10-0-0",
+    "nickname": "Kubik",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Muin Gafurov",
+    "record": "20-7-0",
+    "nickname": "Tajik",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Murtazali Magomedov",
+    "record": "12-0-0",
+    "nickname": "The Highlight",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Muslim Salikhov",
+    "record": "22-7-0",
+    "nickname": "King of Kung Fu",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Myktybek Orolbai",
+    "record": "16-3-1",
+    "nickname": "Kyrgyz",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Namsrai Batbayar",
+    "record": "10-2-0",
+    "nickname": "Steppe Warrior",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Nasrat Haqparast",
+    "record": "18-7-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Nassourdine Imavov",
+    "record": "17-4-0",
+    "noContests": 1,
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Natália Silva",
+    "record": "21-5-1",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Nate Landwehr",
+    "record": "18-9-0",
+    "nickname": "The Train",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Nathaniel Wood",
+    "record": "24-7-0",
+    "nickname": "The Prospect",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Navajo Stirling",
+    "record": "12-0-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Nazim Sadykhov",
+    "record": "11-3-1",
+    "nickname": "Black Wolf",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Neil Magny",
+    "record": "32-14-0",
+    "nickname": "The Haitian Sensation",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Nick Galanti",
+    "record": "10-1-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Nick Klein",
+    "record": "6-4-0",
+    "nickname": "Blue Collar",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Nicolas Dalby",
+    "record": "24-6-1",
+    "noContests": 2,
+    "nickname": "Lokomotivo",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Nicolle Caliari",
+    "record": "9-5-0",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Nikita Krylov",
+    "record": "31-13-0",
+    "nickname": "The Miner",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Nikolas Motta",
+    "record": "15-7-0",
+    "noContests": 1,
+    "nickname": "Iron",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Nikolay Veretennikov",
+    "record": "14-8-0",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Nilson Rojas",
+    "record": "9-2-0",
+    "nickname": "El Rayo",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Nina Nikolija Milošević",
+    "record": "10-1-0",
+    "nickname": "Queen Beast",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Noah Gugnon",
+    "record": "10-3-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Nora Cornolle",
+    "record": "10-4-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Nursulton Ruziboev",
+    "record": "37-10-2",
+    "noContests": 2,
+    "nickname": "Black",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Nurullo Aliev",
+    "record": "11-1-0",
+    "nickname": "Tajik Eagle",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Nyamjargal Tumendemberel",
+    "record": "10-1-0",
+    "nickname": "Art of Knockout",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Oban Elliott",
+    "record": "12-5-0",
+    "nickname": "The Welsh Gangster",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Ode' Osbourne",
+    "record": "13-10-0",
+    "noContests": 2,
+    "nickname": "The Oddity",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Ollie Schmid",
+    "record": "5-3-0",
+    "nickname": "The Hungarian Stallion",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Osman Diaz",
+    "record": "10-5-0",
+    "nickname": "Ozzy",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Otari Tanzilovi",
+    "record": "11-2-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Ottman Azaitar",
+    "record": "13-3-0",
+    "nickname": "Bulldozer",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Oumar Sy",
+    "record": "12-3-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Paddy Pimblett",
+    "record": "24-4-0",
+    "nickname": "The Baddy",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Park Bo-hyun",
+    "record": "10-3-0",
+    "nickname": "The Rush"
+  },
+  {
+    "name": "Park Hyun-sung",
+    "record": "10-2-0",
+    "nickname": "Peace of Mind",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Park Jun-yong",
+    "record": "20-7-0",
+    "nickname": "The Iron Turtle",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Pat Sabatini",
+    "record": "22-5-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Patrício Pitbull",
+    "record": "38-9-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Paulo Costa",
+    "record": "16-4-0",
+    "nickname": "The Eraser",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Pavel Andrusca",
+    "record": "10-0-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Payton Talbott",
+    "record": "12-1-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Petr Yan",
+    "record": "21-5-0",
+    "nickname": "No Mercy",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Piera Rodríguez",
+    "record": "13-2-0",
+    "nickname": "La Fiera",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Piero Guaylupo",
+    "record": "13-0-0",
+    "nickname": "El Lobo"
+  },
+  {
+    "name": "Polyana Viana",
+    "record": "13-9-0",
+    "nickname": "Dama de Ferro",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Preston LaGrange",
+    "record": "7-1-0",
+    "nickname": "One Shot"
+  },
+  {
+    "name": "Priscila Cachoeira",
+    "record": "13-10-0",
+    "nickname": "Zombie Girl",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Puja Tomar",
+    "record": "9-6-0",
+    "nickname": "The Cyclone",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Punahele Soriano",
+    "record": "13-5-0",
+    "nickname": "Story Time",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Quentin Pasley",
+    "record": "4-1-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Quillan Salkilld",
+    "record": "13-1-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Rabindra Dhant",
+    "record": "11-1-0"
+  },
+  {
+    "name": "Rafa García",
+    "record": "18-5-0",
+    "nickname": "Gifted",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Rafael dos Anjos",
+    "record": "32-18-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Rafael Estevam",
+    "record": "14-1-0",
+    "nickname": "Macapá",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Rafael Fiziev",
+    "record": "14-5-0",
+    "nickname": "Ataman",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Rafael Tobias",
+    "record": "14-3-0",
+    "nickname": "Bipolar",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Ramazan Temirov",
+    "record": "18-3-0",
+    "nickname": "Temurlan",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Ramiro Jimenez",
+    "record": "11-0-0",
+    "nickname": "El Cachanilla"
+  },
+  {
+    "name": "Ramiz Brahimaj",
+    "record": "13-7-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Ramon Taveras",
+    "record": "10-4-0",
+    "nickname": "The Savage",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Randy Brown",
+    "record": "20-9-0",
+    "nickname": "Rude Boy",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Raoni Barcelos",
+    "record": "22-6-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Raul Rosas Jr.",
+    "record": "13-1-0",
+    "nickname": "El Niño Problema",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Rayanne dos Santos",
+    "record": "14-8-0",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Regina Tarín",
+    "record": "9-0-0",
+    "nickname": "Kill Bill",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Rei Tsuruya",
+    "record": "12-1-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Reinier de Ridder",
+    "record": "22-4-0",
+    "nickname": "The Dutch Knight",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Renato Moicano",
+    "record": "21-8-1",
+    "nickname": "Money Moicano",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Richie Miranda",
+    "record": "13-2-0",
+    "nickname": "El Machete",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Ricky Simón",
+    "record": "22-8-1",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Ricky Turcios",
+    "record": "12-6-0",
+    "nickname": "Pretty Ricky",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Rinya Nakamura",
+    "record": "10-2-0",
+    "nickname": "Hybrid",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Rizvan Kuniev",
+    "record": "14-4-1",
+    "noContests": 1,
+    "height": "6′ 4″"
+  },
+  {
+    "name": "RJ Harris",
+    "record": "6-1-0",
+    "nickname": "The Hammer",
+    "height": "6′ 6″"
+  },
+  {
+    "name": "Rob Font",
+    "record": "22-10-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Robelis Despaigne",
+    "record": "7-2-0",
+    "nickname": "The Bad Boy",
+    "height": "6′ 7″"
+  },
+  {
+    "name": "Robert Bryczek",
+    "record": "18-8-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Robert Ruchała",
+    "record": "11-3-0",
+    "nickname": "Faker",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Robert Valentin",
+    "record": "12-6-0",
+    "nickname": "Robzilla",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Robert Whittaker",
+    "record": "27-9-0",
+    "nickname": "The Reaper",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Roberto Romero",
+    "record": "8-5-1",
+    "nickname": "El Charro Negro",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Roberto Soldić",
+    "record": "22-4-0",
+    "noContests": 1,
+    "nickname": "Robocop",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Rodolfo Bellato",
+    "record": "13-4-1",
+    "noContests": 1,
+    "nickname": "Trator",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Rodolfo Vieira",
+    "record": "12-5-0",
+    "nickname": "Tha Black Belt Hunter",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Rodrigo Sezinando",
+    "record": "9-2-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Rodrigo Vera",
+    "record": "22-1-1",
+    "nickname": "El Gato Loco",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Roman Dolidze",
+    "record": "15-6-0",
+    "nickname": "Bazooka",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Roman Kopylov",
+    "record": "17-5-0",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Roman Puga",
+    "record": "6-1-0"
+  },
+  {
+    "name": "Ronald Humphrey",
+    "record": "5-0-0"
+  },
+  {
+    "name": "Ronaldo Rodríguez",
+    "record": "17-3-0",
+    "nickname": "Lazy Boy",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Rong Zhu",
+    "record": "29-6-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Roque Conceição",
+    "record": "13-3-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Rose Namajunas",
+    "record": "14-8-0",
+    "nickname": "Thug",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Ryan Gandra",
+    "record": "11-1-0",
+    "nickname": "Problema",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Ryan Kuse",
+    "record": "9-3-0",
+    "nickname": "Third Street Savage",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Ryan Loder",
+    "record": "7-3-0",
+    "nickname": "Man of Steel",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Ryan Spann",
+    "record": "24-12-0",
+    "nickname": "Superman",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Ryo Tajima",
+    "record": "12-3-0"
+  },
+  {
+    "name": "Said Nurmagomedov",
+    "record": "18-5-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Saimon Oliveira",
+    "record": "18-7-0",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Salahdine Parnasse",
+    "record": "24-2-0",
+    "nickname": "Lion of Atlas",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Salhahuddin Everett",
+    "record": "5-0-0",
+    "nickname": "Bundy"
+  },
+  {
+    "name": "Sam Hughes",
+    "record": "11-7-0",
+    "nickname": "Sampage",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Sam Patterson",
+    "record": "15-3-1",
+    "nickname": "The Future",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Samuel Sanches",
+    "record": "11-2-0",
+    "nickname": "The Prodigy",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Santiago Luna",
+    "record": "9-1-0",
+    "nickname": "Border Boy",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Santiago Ponzinibbio",
+    "record": "30-10-0",
+    "nickname": "Gente Boa",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Sean Brady",
+    "record": "19-2-0",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Sean Clancy Jr.",
+    "record": "9-0-0",
+    "nickname": "The One"
+  },
+  {
+    "name": "Sean King III",
+    "record": "7-0-0",
+    "nickname": "The King of New Orleans",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Sean O'Malley",
+    "record": "20-3-0",
+    "noContests": 1,
+    "nickname": "Sugar",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Sean Sharaf",
+    "record": "5-2-0",
+    "nickname": "The Smoke",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Sean Strickland",
+    "record": "31-7-0",
+    "nickname": "Tarzan",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Sean Woodson",
+    "record": "14-2-1",
+    "nickname": "The Sniper",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Sedriques Dumas",
+    "record": "10-6-0",
+    "noContests": 1,
+    "nickname": "The Reaper",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Sergei Pavlovich",
+    "record": "21-4-0",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Serghei Spivac",
+    "record": "18-7-0",
+    "nickname": "The Polar Bear",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Serhiy Sidey",
+    "record": "12-2-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Shamil Gaziev",
+    "record": "15-4-0",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Shane Collins",
+    "record": "8-0-0",
+    "nickname": "Hollywood",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Shanelle Dyer",
+    "record": "8-2-0",
+    "nickname": "The Nightmare",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Sharabutdin Magomedov",
+    "record": "17-1-0",
+    "nickname": "Bullet",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Shauna Bannon",
+    "record": "7-3-0",
+    "nickname": "Mama B",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Shavkat Rakhmonov",
+    "record": "19-0-0",
+    "nickname": "Nomad",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Shi Ming",
+    "record": "18-6-0",
+    "nickname": "Bunny Bomb",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Shoaib Yousaf",
+    "record": "14-4-0",
+    "nickname": "The Assassin",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Silvestre Sanchez",
+    "record": "10-1-0",
+    "nickname": "Gorilla"
+  },
+  {
+    "name": "Smilla Sundell",
+    "record": "3-0-0",
+    "nickname": "The Hurricane"
+  },
+  {
+    "name": "Sodiq Yusuff",
+    "record": "13-5-0",
+    "nickname": "Super",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Sofia Montenegro",
+    "record": "6-3-0",
+    "nickname": "La Bruja",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Song Yadong",
+    "record": "24-9-1",
+    "noContests": 1,
+    "nickname": "Kung Fu Kid",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Stanley Dorsainvil",
+    "record": "6-0-0",
+    "nickname": "The Drill",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Stephanie Luciano",
+    "record": "8-2-1",
+    "nickname": "Rondinha",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Steve Erceg",
+    "record": "14-5-0",
+    "nickname": "Astro Boy",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Steve Garcia",
+    "record": "19-6-0",
+    "nickname": "Mean Machine",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Steven Asplund",
+    "record": "7-2-0",
+    "nickname": "Concrete",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Steven Koslow",
+    "record": "7-1-0",
+    "nickname": "Obi Won Shinobi The Pillow",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Steven Nguyen",
+    "record": "10-2-0",
+    "nickname": "The Ninja",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Su Mudaerji",
+    "record": "20-7-0",
+    "noContests": 1,
+    "nickname": "The Tibetan Eagle",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Tabatha Ricci",
+    "record": "12-5-0",
+    "nickname": "Baby Shark",
+    "height": "5′ 1″"
+  },
+  {
+    "name": "Tagir Ulanbekov",
+    "record": "17-3-0",
+    "nickname": "Gifted",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Tahir Abdullayev",
+    "record": "21-3-0",
+    "nickname": "Tank",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Tai Tuivasa",
+    "record": "14-11-0",
+    "nickname": "Bam Bam",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Tainara Lisboa",
+    "record": "7-5-0",
+    "nickname": "Thai Panther",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Taiyilake Nueraji",
+    "record": "12-1-0",
+    "noContests": 1,
+    "nickname": "Super Saiyan",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Takaya Suzuki",
+    "record": "9-1-0"
+  },
+  {
+    "name": "Talita Alencar",
+    "record": "8-2-1",
+    "nickname": "The Problem Child",
+    "height": "5′ 1″"
+  },
+  {
+    "name": "Tallison Teixeira",
+    "record": "10-2-0",
+    "nickname": "Xicao",
+    "height": "6′ 7″"
+  },
+  {
+    "name": "Taner Trembley",
+    "record": "7-1-0",
+    "nickname": "Killemquick"
+  },
+  {
+    "name": "Tanner Boser",
+    "record": "23-11-1",
+    "nickname": "The Bulldozer",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Tatiana Suarez",
+    "record": "13-1-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Tatsuro Taira",
+    "record": "18-2-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Tereza Bledá",
+    "record": "7-2-0",
+    "nickname": "Ronda",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Terrance Chatman",
+    "record": "5-2-0",
+    "nickname": "The Answer",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Terrance McKinney",
+    "record": "19-9-0",
+    "nickname": "T.Wrecks",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Theodor Berggren",
+    "record": "8-5-0",
+    "nickname": "Simba",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Thomas Gantt",
+    "record": "13-0-0",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Thomas Petersen",
+    "record": "12-5-0",
+    "nickname": "The Train",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Tim Elliott",
+    "record": "21-15-1",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Timothy Cuamba",
+    "record": "11-4-0",
+    "nickname": "Twilight Timmy",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Tofiq Musayev",
+    "record": "24-6-0",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Tom Aspinall",
+    "record": "15-3-0",
+    "noContests": 1,
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Tom Nolan",
+    "record": "12-1-0",
+    "nickname": "Big Train",
+    "height": "6′ 3″"
+  },
+  {
+    "name": "Tom Pagliarulo",
+    "record": "11-2-0",
+    "nickname": "The Phenom"
+  },
+  {
+    "name": "Tommy McMillen",
+    "record": "12-0-0",
+    "nickname": "Gun",
+    "height": "6′ 0″",
+    "page": "https://www.ufc.com/athlete/tommy-mcmillen",
+    "photo": "https://www.ufc.com/images/styles/teaser/s3/2026-09/MCMILLEN_TOMMY_09-12.png?h=a30e7339&itok=WFGLotKp"
+  },
+  {
+    "name": "Torrez Finney",
+    "record": "11-1-0",
+    "nickname": "The Punisher",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Toshiomi Kazama",
+    "record": "11-5-0",
+    "nickname": "Silent Finisher",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Tracy Cortez",
+    "record": "12-4-0",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Tre'ston Vines",
+    "record": "10-4-1",
+    "nickname": "The Black Mamba",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Trent Miller",
+    "record": "10-3-0",
+    "nickname": "The Terminator"
+  },
+  {
+    "name": "Tresean Gore",
+    "record": "7-4-0",
+    "nickname": "Mr. Vicious",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Trevor Peek",
+    "record": "9-4-0",
+    "noContests": 1,
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Trey Ogden",
+    "record": "17-7-0",
+    "noContests": 1,
+    "nickname": "Shamurai",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Ty Miller",
+    "record": "8-0-0",
+    "nickname": "Thriller",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Tyrell Fortune",
+    "record": "18-4-0",
+    "noContests": 2,
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Umar Nurmagomedov",
+    "record": "20-2-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Uran Satybaldiev",
+    "record": "11-1-0",
+    "nickname": "Gorilla",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Uroš Medić",
+    "record": "14-3-1",
+    "nickname": "The Doctor",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Valentina Shevchenko",
+    "record": "26-5-1",
+    "nickname": "Bullet",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Valesca Machado",
+    "record": "16-4-0",
+    "noContests": 1,
+    "nickname": "Tina Black",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Valter Walker",
+    "record": "16-1-0",
+    "nickname": "The Foot Hunter",
+    "height": "6′ 6″"
+  },
+  {
+    "name": "Vanessa Demopoulos",
+    "record": "11-9-0",
+    "nickname": "Lil Monster",
+    "height": "5′ 2″"
+  },
+  {
+    "name": "Veronica Hardy",
+    "record": "10-5-1",
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Vicente Luque",
+    "record": "24-13-1",
+    "nickname": "The Silent Assassin",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Victor Henry",
+    "record": "25-7-0",
+    "noContests": 1,
+    "nickname": "La Mangosta",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Victor Valenzuela",
+    "record": "14-4-0",
+    "nickname": "Psicosis",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Vinicius Oliveira",
+    "record": "24-4-0",
+    "nickname": "Lok Dog",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "Vitor Petrino",
+    "record": "15-2-0",
+    "nickname": "Icão",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Vlasto Čepo",
+    "record": "14-4-0",
+    "nickname": "El Chapo",
+    "height": "6′ 0″"
+  },
+  {
+    "name": "Volkan Oezdemir",
+    "record": "21-8-0",
+    "nickname": "No Time",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Waldo Cortes-Acosta",
+    "record": "17-5-0",
+    "nickname": "Salsa Boy",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Wang Cong",
+    "record": "10-2-0",
+    "nickname": "The Joker",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Wesley Schultz",
+    "record": "9-4-0",
+    "nickname": "Party Time",
+    "height": "6′ 1″"
+  },
+  {
+    "name": "Xiao Long",
+    "record": "27-12-0",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Xiong Jingnan",
+    "record": "19-4-0",
+    "nickname": "The Panda",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Yadier del Valle",
+    "record": "10-1-0",
+    "nickname": "The Cuban Problem",
+    "height": "5′ 8″"
+  },
+  {
+    "name": "Yair Rodríguez",
+    "record": "16-5-0",
+    "noContests": 1,
+    "nickname": "El Pantera",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Yan Xiaonan",
+    "record": "18-6-0",
+    "noContests": 1,
+    "nickname": "Nine",
+    "height": "5′ 5″"
+  },
+  {
+    "name": "Yana Santos",
+    "record": "17-9-0",
+    "noContests": 1,
+    "nickname": "Foxy",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Yaroslav Amosov",
+    "record": "30-2-0",
+    "nickname": "Dynamo",
+    "height": "5′ 11″"
+  },
+  {
+    "name": "Yazmin Jauregui",
+    "record": "12-2-0",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Yi Zha",
+    "record": "26-6-0",
+    "height": "5′ 7″"
+  },
+  {
+    "name": "Yilizhati Maimaitijiang",
+    "record": "7-1-1",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Yoo Joo-sang",
+    "record": "9-2-0",
+    "nickname": "Zombie Jr.",
+    "height": "5′ 9″"
+  },
+  {
+    "name": "You Su-young",
+    "record": "17-4-0",
+    "noContests": 2,
+    "nickname": "You-Jitsu",
+    "height": "5′ 6″"
+  },
+  {
+    "name": "Yousri Belgaroui",
+    "record": "11-4-0",
+    "nickname": "Baby Face Assassin",
+    "height": "6′ 5″"
+  },
+  {
+    "name": "Youssef Zalal",
+    "record": "18-6-1",
+    "nickname": "The Moroccan Devil",
+    "height": "5′ 10″"
+  },
+  {
+    "name": "Yuneisy Duben",
+    "record": "6-2-0",
+    "noContests": 1,
+    "height": "5′ 4″"
+  },
+  {
+    "name": "Zachary Reese",
+    "record": "11-4-0",
+    "noContests": 1,
+    "nickname": "Savage",
+    "height": "6′ 4″"
+  },
+  {
+    "name": "Zhang Mingyang",
+    "record": "19-8-0",
+    "nickname": "Mountain Tiger",
+    "height": "6′ 2″"
+  },
+  {
+    "name": "Zhang Weili",
+    "record": "26-4-0",
+    "nickname": "Magnum",
+    "height": "5′ 3″"
+  },
+  {
+    "name": "Zhu Kangjie",
+    "nickname": "The Hypnotist / One Punch Man",
+    "height": "5′ 8″"
+  }
+]
