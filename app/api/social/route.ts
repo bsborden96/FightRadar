@@ -8,13 +8,40 @@ const getAccount=async(id:string)=>db().prepare('SELECT a.member,a.handle,m.name
 const channelOK=(s:unknown):s is string=>typeof s==='string'&&(s==='general'||/^fight:(UFC|BOXING):\d{4}-\d{2}-\d{2}:[a-z0-9]+:[a-z0-9]+$/.test(s)||/^live:[a-zA-Z0-9_-]{1,160}$/.test(s))&&s.length<=250;
 const canInteract=async(a:string,b:string)=>!(await db().prepare("SELECT 1 FROM fan_relations WHERE kind='block' AND ((source=? AND target=?) OR (source=? AND target=?))").bind(a,b,b,a).first());
 export async function GET(req:Request){
- try{const p=new URL(req.url).searchParams,avatar=p.get('avatar');if(avatar&&validId(avatar)){const row=await db().prepare('SELECT avatar FROM fan_accounts WHERE member=? AND suspended=0').bind(avatar).first<{avatar:string}>();if(!row?.avatar)return new Response(null,{status:404,headers:cors});const file=await bindings.BUCKET.get(row.avatar);if(!file)return new Response(null,{status:404,headers:cors});return new Response(file.body,{headers:{...cors,'Content-Type':file.httpMetadata?.contentType||'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'public,max-age=60'}})}
+ try{const p=new URL(req.url).searchParams;if(p.has('authConfig'))return reply({enabled:!!bindings.FR_FIREBASE_API_KEY&&!!bindings.FR_FIREBASE_PROJECT_ID,apiKey:bindings.FR_FIREBASE_API_KEY||null});const avatar=p.get('avatar');if(avatar&&validId(avatar)){const row=await db().prepare('SELECT avatar FROM fan_accounts WHERE member=? AND suspended=0').bind(avatar).first<{avatar:string}>();if(!row?.avatar)return new Response(null,{status:404,headers:cors});const file=await bindings.BUCKET.get(row.avatar);if(!file)return new Response(null,{status:404,headers:cors});return new Response(file.body,{headers:{...cors,'Content-Type':file.httpMetadata?.contentType||'image/jpeg','X-Content-Type-Options':'nosniff','Cache-Control':'public,max-age=60'}})}
  const q=clean(p.get('q'),40).toLowerCase().replace(/[%_]/g,''),id=p.get('profile');if(id&&validId(id)){const profile=await db().prepare(profileSql+' AND a.member=?').bind(id).first();if(!profile)return reply({error:'Profile not found'},404);const stats=await db().prepare('SELECT (SELECT COUNT(*) FROM fan_picks WHERE member=?) picks,(SELECT COALESCE(SUM(points),0) FROM fan_picks WHERE member=?) points,(SELECT COUNT(*) FROM fan_cards WHERE member=?) cards,(SELECT COUNT(*) FROM fan_relations WHERE target=? AND kind=\'follow\') followers').bind(id,id,id,id).first();const cards=await db().prepare('SELECT bout,season,rounds,updated FROM fan_cards WHERE member=? ORDER BY updated DESC LIMIT 15').bind(id).all();return reply({profile,stats,cards:cards.results})}
  return reply({people:(await db().prepare(profileSql+' AND (LOWER(a.handle) LIKE ? OR LOWER(m.name) LIKE ?) ORDER BY a.created DESC LIMIT 40').bind('%'+q+'%','%'+q+'%').all()).results});
  }catch{return reply({error:'Community unavailable'},503)}
 }
 export async function POST(req:Request){
- try{const raw=await req.text();if(raw.length>300000)return reply({error:'Image or request too large'},413);const x=JSON.parse(raw);if(x.action==='exchange'){
+ try{const raw=await req.text();if(raw.length>300000)return reply({error:'Image or request too large'},413);const x=JSON.parse(raw);if(x.action==='firebaseExchange'){
+ const key=bindings.FR_FIREBASE_API_KEY,project=bindings.FR_FIREBASE_PROJECT_ID;
+ if(!key||!project)return reply({error:'Email sign-in is not configured yet.'},503);
+ if(typeof x.idToken!=='string'||x.idToken.length>12000||x.idToken.split('.').length!==3)return reply({error:'Invalid credentials'},401);
+ // Confirm the token's issuer and audience, then have Firebase validate its signature and account state.
+ let claim:any;try{const b=x.idToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');claim=JSON.parse(atob(b.padEnd(Math.ceil(b.length/4)*4,'=')))}catch{return reply({error:'Invalid credentials'},401)}
+ if(claim.aud!==project||claim.iss!=='https://securetoken.google.com/'+project||!claim.sub||claim.exp*1000<=Date.now())return reply({error:'Invalid credentials'},401);
+ const verified=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:x.idToken}),signal:AbortSignal.timeout(12000)});
+ if(!verified.ok)return reply({error:'Unable to verify your sign-in. Try again.'},401);
+ const result=await verified.json() as {users?:{localId:string;email:string;emailVerified:boolean;disabled?:boolean;validSince?:string}[]};
+ const user=result.users?.[0];if(!user||user.disabled||user.localId!==claim.sub||!user.emailVerified||!user.email)return reply({error:'Verify your email address before signing in.'},403);
+ if(user.validSince&&Number(user.validSince)>Number(claim.auth_time))return reply({error:'Session expired. Sign in again.'},401);
+ const provider='firebase:'+project+':'+user.localId,now=Date.now(),admin=!!bindings.FR_ADMIN_EMAIL&&user.email.trim().toLowerCase()===bindings.FR_ADMIN_EMAIL.trim().toLowerCase();
+ let found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(provider).first<{member:string}>();
+ if(x.link===true){const previous=await accountAuth(x);if(!previous)return reply({error:'Sign in to your existing account before linking.'},401);
+ if(found&&found.member!==previous.member)return reply({error:'This email already belongs to another FightRadar profile.'},409);
+ const old=await db().prepare('SELECT provider_id FROM fan_accounts WHERE member=?').bind(previous.member).first<{provider_id:string}>();
+ if(old?.provider_id.startsWith('firebase:')&&old.provider_id!==provider)return reply({error:'This FightRadar profile is already connected to an email account.'},409);
+ await db().prepare('UPDATE fan_accounts SET provider_id=? WHERE member=?').bind(provider,previous.member).run();found={member:previous.member};
+ }
+ if(!found){let id=uid();if(validId(x.legacy?.id)&&secretValid(x.legacy?.secret)){const old=await db().prepare('SELECT m.id FROM fan_members m LEFT JOIN fan_accounts a ON a.member=m.id WHERE m.id=? AND m.secret_hash=? AND a.member IS NULL').bind(x.legacy.id,await digest(x.legacy.secret)).first<{id:string}>();if(old)id=old.id}
+ const handle='fan_'+id.slice(0,12);await db().batch([db().prepare('INSERT OR IGNORE INTO fan_members(id,secret_hash,name,joined) VALUES(?,?,?,?)').bind(id,await digest(random()),'Fight Fan',now),db().prepare('INSERT OR IGNORE INTO fan_accounts(member,provider_id,handle,role,created) VALUES(?,?,?,?,?)').bind(id,provider,handle,admin?'admin':'member',now)]);found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(provider).first<{member:string}>();}
+ if(!found)return reply({error:'Unable to create profile'},503);
+ await db().prepare('UPDATE fan_accounts SET role=? WHERE member=?').bind(admin?'admin':'member',found.member).run();
+ const a=await getAccount(found.member);if(!a||a.suspended)return reply({error:'Account suspended'},403);
+ const secret=random();await db().batch([db().prepare('DELETE FROM fan_sessions WHERE expires<?').bind(now),db().prepare('INSERT INTO fan_sessions(token_hash,member,expires) VALUES(?,?,?)').bind(await digest(secret),a.member,now+7*86400000)]);return reply({identity:{id:a.member,secret,name:a.name,account:true},profile:accountDTO(a)});
+ }
+ if(x.action==='exchange'){
  if(!secretValid(x.code)||!secretValid(x.state))return reply({error:'Invalid sign-in'},400);
  const now=Date.now(),grant=await db().prepare('DELETE FROM fan_login_codes WHERE code_hash=? AND state=? AND expires>? RETURNING provider_id,admin').bind(await digest(x.code),x.state,now).first<{provider_id:string;admin:number}>();if(!grant)return reply({error:'Sign-in expired. Please try again.'},401);
  let found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(grant.provider_id).first<{member:string}>();

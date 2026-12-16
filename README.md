@@ -32,3 +32,8 @@ Schedules, records, rankings and results depend on the available source feeds an
 
 FightRadar is not affiliated with the UFC, boxing sanctioning bodies, or promoters. Fighter photos and third-party data retain their respective owners' rights; photo credits appear in the application. Public access to this repository does not grant a license to third-party material. No open-source license has been selected.
 
+
+
+## FightRadar email authentication
+
+Enable Email/Password in a Firebase project on the Spark plan. Configure the backend runtime values `FR_FIREBASE_API_KEY` (Firebase Web API key) and `FR_FIREBASE_PROJECT_ID` (project ID), then redeploy the backend. FightRadar sends credentials directly to Firebase and exchanges only a verified Firebase ID token for a session. No passwords are stored by FightRadar. Test verification and recovery using a regular email address.
