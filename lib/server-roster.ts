@@ -21,5 +21,5 @@ export async function currentRoster(){
 }
 export async function officialSearch(query:string){
  const q=query.trim().slice(0,80);if(q.length<3||!/[\p{L}]/u.test(q))return [];
- try{return parseOfficialSearch(await fetchText('https://www.ufc.com/athletes/all?search='+encodeURIComponent(q.split(/\s+/).at(-1)||q)))}catch{return []}
+ try{return parseOfficialSearch(await fetchText('https://www.ufc.com/athletes/all?search='+encodeURIComponent(q)))}catch{return []}
 }
