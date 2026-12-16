@@ -8,6 +8,20 @@
       "when": 1797433980079,
       "tag": "0000_wonderful_obadiah_stane",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797434412219,
+      "tag": "0001_brown_ghost_rider",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797434599157,
+      "tag": "0002_stiff_solo",
+      "breakpoints": true
     }
   ]
 }

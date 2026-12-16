@@ -9,6 +9,7 @@ import {MatchupArt,MatchupThumbs,TaleOfTape,FightNight,RoundTrack,type LiveFeed}
 import {ChampionshipBadge} from '@/components/championship';
 import {championship} from '@/lib/championship';
 import {Explore,Fighters,Champions,FightWeek,News,Scorecards,Predictions,ScorecardPanel,FanProfile} from '@/components/fan-hub';
+import {SocialHub,AccountBridge,ProfileAccountCard} from '@/components/social-hub';
 import {CommunityHub,FighterLab,Divisions,WatchHistory,Pickem,Countdown} from '@/components/fan-extensions';
 import {useFavorites} from '@/hooks/use-fan-storage';
 import Rankings from '@/components/rankings';
@@ -90,7 +91,7 @@ export default function Home(){
  const sourceStatus=refreshing?'Updating…':loadError?'Refresh unavailable':updatedAt?'Updated':'Latest schedule';
  return <div className="fr-shell" style={{'--a':colors[0],'--b':colors[1]} as React.CSSProperties}>
  <aside className="fr-sidebar"><button className="fr-brand-button" onClick={()=>go('Schedule')} aria-label="FightRadar home"><Logo/></button><nav aria-label="Main navigation">{desktopNav.map(n=><button key={n.name} className={'fr-nav '+(view===n.name?'active':'')} aria-current={view===n.name?'page':undefined} onClick={()=>go(n.name)}><n.icon size={20}/><span>{n.name}</span>{n.name==='Following'&&saved.length>0&&<em>{saved.length}</em>}</button>)}</nav>{view!=='More'&&view!=='Rankings'&&<div className="fr-sidebar-foot"><span>UFC &amp; major boxing</span><span>{sourceStatus}</span></div>}</aside>
- <main className="fr-main"><div className="fr-topbar"><button className="fr-brand-button mobile-logo" onClick={()=>go('Schedule')} aria-label="FightRadar home"><Logo/></button><span className="fr-desktop-title">{view}</span><button className={"icon-button fr-spoiler "+(spoilers?"is-hidden":"")} aria-pressed={spoilers} aria-label={spoilers?"Show spoilers":"Hide spoilers"} title={spoilers?"Spoilers hidden":"Hide spoilers"} onClick={toggleSpoilers}>{spoilers?<EyeOff size={20}/>:<Eye size={20}/>}<span>{spoilers?"Spoilers hidden":"Spoilers"}</span></button>{view!=='More'&&view!=='Rankings'&&<div className="fr-sync"><span className={'sync-text '+(mode==='automatic feeds'&&!loadError?'connected':'')}>{sourceStatus}</span><button className="icon-button" onClick={refresh} disabled={refreshing} aria-label="Refresh fight data"><RefreshCw size={20} className={refreshing?'spinning':''}/></button></div>}</div>
+ <main className="fr-main"><AccountBridge/><div className="fr-topbar"><button className="fr-brand-button mobile-logo" onClick={()=>go('Schedule')} aria-label="FightRadar home"><Logo/></button><span className="fr-desktop-title">{view}</span><button className={"icon-button fr-spoiler "+(spoilers?"is-hidden":"")} aria-pressed={spoilers} aria-label={spoilers?"Show spoilers":"Hide spoilers"} title={spoilers?"Spoilers hidden":"Hide spoilers"} onClick={toggleSpoilers}>{spoilers?<EyeOff size={20}/>:<Eye size={20}/>}<span>{spoilers?"Spoilers hidden":"Spoilers"}</span></button>{view!=='More'&&view!=='Rankings'&&<div className="fr-sync"><span className={'sync-text '+(mode==='automatic feeds'&&!loadError?'connected':'')}>{sourceStatus}</span><button className="icon-button" onClick={refresh} disabled={refreshing} aria-label="Refresh fight data"><RefreshCw size={20} className={refreshing?'spinning':''}/></button></div>}</div>
  {view==='Schedule'&&<><div className="fr-page-intro"><div><h1>Upcoming fights</h1><p>UFC & major boxing · times in your time zone</p></div>{active&&<button className="primary" onClick={()=>{setCenterId(active.id);go('Fight Center')}}>Fight Center</button>}</div></>}
  {view==='Calendar'&&<div className="fr-page-intro"><div><h1>Fight calendar</h1><p>Pick a day to see its fights and results.</p></div></div>}
  {view==='Results'&&<div className="fr-page-intro"><div><h1>Fight results</h1><p>Confirmed results from the available feeds.</p></div></div>}
@@ -108,9 +109,9 @@ export default function Home(){
  {view==='Fight Week'&&<FightWeek {...fanProps}/>}
  {view==='News'&&<News {...fanProps}/>}
  {view==='Scorecards'&&<Scorecards {...fanProps}/>}
- {view==='Profile'&&<FanProfile {...fanProps}/>}
+ {view==='Profile'&&<><ProfileAccountCard onGo={fanProps.onGo}/><FanProfile {...fanProps}/></>}
  {view==='Predictions'&&<Pickem {...fanProps}/>}
- {view==='Community'&&<CommunityHub {...fanProps}/>}
+ {view==='Community'&&<SocialHub {...fanProps} legacy={<CommunityHub {...fanProps}/>}/>}
  {view==='Fighter Lab'&&<FighterLab {...fanProps}/>}
  {view==='Divisions'&&<Divisions {...fanProps}/>}
  {view==='Watch History'&&<WatchHistory {...fanProps}/>}

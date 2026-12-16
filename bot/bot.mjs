@@ -1,6 +1,6 @@
 import {Client,GatewayIntentBits,REST,Routes,SlashCommandBuilder,PermissionFlagsBits,EmbedBuilder} from 'discord.js';
 import fs from 'node:fs/promises';
-const {DISCORD_TOKEN,DISCORD_APPLICATION_ID,DISCORD_GUILD_ID,FIGHTRADAR_URL,FIGHTRADAR_SERVICE_TOKEN}=process.env;
+const {DISCORD_TOKEN,DISCORD_APPLICATION_ID,DISCORD_GUILD_ID,FIGHTRADAR_URL,FIGHTRADAR_SERVICE_TOKEN,FR_BOT_LINK_KEY}=process.env;
 if(!DISCORD_TOKEN||!DISCORD_APPLICATION_ID)throw new Error('Set DISCORD_TOKEN and DISCORD_APPLICATION_ID in .env');
 const snapshot=JSON.parse(await fs.readFile(new URL('./snapshot.json',import.meta.url),'utf8'));
 const stateFile=new URL('./subscriptions.json',import.meta.url);
@@ -16,6 +16,7 @@ async function refresh(){
 }
 const commands=['upcoming','ufc','boxing','tonight','weekend','results'].map(n=>new SlashCommandBuilder().setName(n).setDescription('FightRadar: '+n));
 commands.push(new SlashCommandBuilder().setName('fightcard').setDescription('Search for an event or fighter').addStringOption(o=>o.setName('search').setDescription('Event or fighter name').setRequired(true)),new SlashCommandBuilder().setName('subscribe').setDescription('Enable or disable fight reminders in this channel').setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild).addBooleanOption(o=>o.setName('enabled').setDescription('Enable reminders').setRequired(true)));
+commands.push(new SlashCommandBuilder().setName('link').setDescription('Link a FightRadar profile using a one-time pairing code').addStringOption(o=>o.setName('code').setDescription('Pairing code from FightRadar account settings').setRequired(true)));
 const rest=new REST({version:'10'}).setToken(DISCORD_TOKEN);
 await rest.put(DISCORD_GUILD_ID?Routes.applicationGuildCommands(DISCORD_APPLICATION_ID,DISCORD_GUILD_ID):Routes.applicationCommands(DISCORD_APPLICATION_ID),{body:commands.map(c=>c.toJSON())});
 const client=new Client({intents:[GatewayIntentBits.Guilds]});
@@ -26,9 +27,10 @@ const display=e=>`${e.sport} • ${e.name}\n${e.fights[0].a} vs ${e.fights[0].b}
 client.on('interactionCreate',async i=>{
  if(!i.isChatInputCommand())return;
  try{
-  await i.deferReply({ephemeral:i.commandName==='subscribe'});
+  await i.deferReply({ephemeral:['subscribe','link'].includes(i.commandName)});
   await refresh();
   const cmd=i.commandName;
+  if(cmd==='link'){if(!FIGHTRADAR_URL||!FR_BOT_LINK_KEY){await i.editReply('Account linking is not configured yet.');return}const r=await fetch(new URL('/api/social',FIGHTRADAR_URL),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+FR_BOT_LINK_KEY},body:JSON.stringify({action:'discordRedeem',code:i.options.getString('code').trim().toLowerCase(),discordId:i.user.id})});const d=await r.json();await i.editReply(r.ok?'Linked to FightRadar @'+d.handle+'.':'Unable to link: '+(d.error||'Try another code.'));return}
   if(cmd==='subscribe'){if(!i.guildId||!i.memberPermissions?.has(PermissionFlagsBits.ManageGuild)){await i.editReply('Manage Server permission required.');return}if(i.options.getBoolean('enabled')){state.channels[i.guildId]=i.channelId;state.archive[i.guildId]=currentArchive()}else{delete state.channels[i.guildId];delete state.archive[i.guildId]};await save();await i.editReply('Fight reminders '+(state.channels[i.guildId]?'enabled here.':'disabled.'));return}
   const upcoming=events.filter(e=>e.status==='scheduled'&&e.date>=day()).sort((a,b)=>a.date.localeCompare(b.date));
   let matches=upcoming;
