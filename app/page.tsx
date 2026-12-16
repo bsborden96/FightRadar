@@ -8,8 +8,8 @@ import {parseCareer} from '@/lib/career';
 import {MatchupArt,MatchupThumbs,TaleOfTape,FightNight,RoundTrack,type LiveFeed} from '@/components/matchup';
 import {ChampionshipBadge} from '@/components/championship';
 import {championship} from '@/lib/championship';
-import {Explore,Fighters,Champions,FightWeek,News,Scorecards,Predictions,ScorecardPanel,FanProfile} from '@/components/fan-hub';
-import {SocialHub,AccountBridge,ProfileAccountCard,AdminDashboard,AdminNav} from '@/components/social-hub';
+import {Explore,Fighters,Champions,FightWeek,News,Scorecards,Predictions,ScorecardPanel,FanActivity} from '@/components/fan-hub';
+import {SocialHub,AccountBridge,AccountProfile,AdminDashboard,AdminNav} from '@/components/social-hub';
 import {CommunityHub,FighterLab,Divisions,WatchHistory,Pickem,Countdown} from '@/components/fan-extensions';
 import {useFavorites} from '@/hooks/use-fan-storage';
 import Rankings from '@/components/rankings';
@@ -109,7 +109,7 @@ export default function Home(){
  {view==='Fight Week'&&<FightWeek {...fanProps}/>}
  {view==='News'&&<News {...fanProps}/>}
  {view==='Scorecards'&&<Scorecards {...fanProps}/>}
- {view==='Profile'&&<><ProfileAccountCard onGo={fanProps.onGo}/><FanProfile {...fanProps}/></>}
+ {view==='Profile'&&<AccountProfile {...fanProps} activity={<FanActivity {...fanProps}/>}/>}
  {view==='Predictions'&&<Pickem {...fanProps}/>}
  {view==='Admin'&&<AdminDashboard onGo={fanProps.onGo}/>}
  {view==='Community'&&<SocialHub {...fanProps} legacy={<CommunityHub {...fanProps}/>}/>}

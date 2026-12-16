@@ -14,7 +14,7 @@ import {boutId,fighterKey,named,pickOpen,totals,type Pick,type Scorecard} from '
 import type {Event,Fight} from '@/lib/fights';
 import type {BoutStats,RoundStats} from '@/lib/ufc-round-stats';
 import {useStored,useFavorites} from '@/hooks/use-fan-storage';
-import {Trophy,CalendarDays,UserRound,Newspaper,ClipboardList,Star,Check,Smartphone,Search,EyeOff,Globe,MapPin,Clock,Radio,ChevronRight,ChevronLeft,Settings2,Pencil} from 'lucide-react';
+import {Trophy,CalendarDays,UserRound,Newspaper,ClipboardList,Star,Check,Smartphone,Search,EyeOff,Globe,MapPin,Clock,Radio,ChevronRight,ChevronLeft,Settings2} from 'lucide-react';
 type Sport='All'|'UFC'|'BOXING';
 type Props={events:Event[];onOpen:(e:Event)=>void;onScore:(e:Event,f:Fight)=>void;spoilers:boolean;now:number;tz:string;onGo:(v:string)=>void};
 const label=(f:Fight)=>f.a+' vs '+f.b;
@@ -101,16 +101,15 @@ export function ScorecardPanel({event,fight,spoilers}:{event:Event;fight:Fight;s
  </section>
 
 }
-export function FanProfile({events,onOpen,onScore,tz,spoilers,onGo}:Props){
- const fav=useFavorites(),[name,setName]=useStored('fr-display-name-v1','Fight fan'),[editing,setEditing]=useState(false),[draft,setDraft]=useState(''),[tab,setTab]=useState<'Following'|'Scorecards'>('Following');
+export function FanActivity({events,onOpen,onScore,tz,spoilers,onGo}:Props){
+ const fav=useFavorites(),[tab,setTab]=useState<'Following'|'Scorecards'>('Following');
  const [saved]=useStored<string[]>('fr-follow',[]),[cards]=useStored<Record<string,Scorecard>>('fr-scorecards-v1',{});
  const activeCards=Object.values(cards).filter(c=>totals(c).count>0).sort((a,b)=>b.id.split(':')[1].localeCompare(a.id.split(':')[1]));
  const all=events.flatMap(e=>e.fights.filter(named).map(f=>({e,f,id:boutId(e,f)})));
  const matchFavorite=(a:string,b:string)=>fav.isFighter(a)||fav.isFighter(b);
  const next=all.filter(({e,f})=>e.status!=='finished'&&(matchFavorite(f.a,f.b)||fav.isBout(e,f))).sort((a,b)=>dateSort(a.e,b.e));
  const followedEvents=events.filter(e=>saved.includes(e.id)).sort((a,b)=>dateSort(a,b));
- const initial=name.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()||'F';
- return <><section className="fr-profile-banner"><div className="fr-profile-avatar">{initial}</div><div className="fr-profile-identity"><small>MY PROFILE</small>{editing?<form onSubmit={e=>{e.preventDefault();if(draft.trim())setName(draft.trim().slice(0,35));setEditing(false)}}><input autoFocus aria-label="Display name" maxLength={35} value={draft} onChange={e=>setDraft(e.target.value)}/><button className="primary" type="submit">Save</button></form>:<div><h1>{name}</h1><button className="icon-button" aria-label="Edit profile name" onClick={()=>{setDraft(name);setEditing(true)}}><Pencil size={17}/></button></div>}<p>Personal profile · saved on this device</p></div></section>
+ return <><div className="fr-section-heading fr-account-activity-heading"><h2>Your fight activity</h2><small>Saved on this device</small></div>
  <div className="fr-ext-actions"><button className="outline" onClick={()=>onGo('Community')}>Community & friends</button><button className="outline" onClick={()=>onGo('Watch History')}>Watch history</button><button className="outline" onClick={()=>onGo('Predictions')}>Fight picks</button></div>
  <div className="fr-profile-counts"><button onClick={()=>setTab('Following')}><strong>{fav.fighters.length}</strong><span>Fighters</span></button><button onClick={()=>setTab('Following')}><strong>{fav.bouts.length+saved.length}</strong><span>Follows</span></button><button onClick={()=>setTab('Scorecards')}><strong>{activeCards.length}</strong><span>Scorecards</span></button></div>
  <div className="fr-profile-tabs" role="group" aria-label="Profile sections">{(['Following','Scorecards'] as const).map(x=><button key={x} aria-pressed={tab===x} onClick={()=>setTab(x)} className={tab===x?'selected':''}>{x}</button>)}</div>
