@@ -14,7 +14,22 @@ export async function POST(req:Request){
   if(x.action==='status')return reply(dto(current));
   if(x.action!=='connect'||typeof x.token!=='string'||!/^[A-Za-z0-9_.-]{30,250}$/.test(x.token))return reply({error:'Enter the bot token from the Discord Developer Portal.'},400);
   // The bot token is used for this HTTPS request only. Never persist, echo, or log it.
-  const request=(path:string,method='GET',body?:unknown)=>fetch('https://discord.com/api/v10'+path,{method,headers:{Authorization:'Bot '+x.token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+  const request=async(path:string,method='GET',body?:unknown)=>{
+   const send=()=>fetch('https://discord.com/api/v10'+path,{method,headers:{Authorization:'Bot '+x.token,'Content-Type':'application/json','User-Agent':'DiscordBot (https://bsborden96.github.io/FightRadar/, 1.0)'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
+   let response=await send();
+   // Respect Discord's rate limit rather than retrying immediately.
+   if(response.status===429){const seconds=Number(response.headers.get('Retry-After')||(await response.clone().json().catch(()=>({})) as {retry_after?:number}).retry_after||0);
+    if(seconds>0&&seconds<=6){await new Promise(r=>setTimeout(r,Math.ceil(seconds*1000)+150));response=await send()}
+   }
+   return response;
+  };
+  const diagnostic=async(response:Response)=>{
+   const d=await response.json().catch(()=>({})) as {code?:number;errors?:Record<string,unknown>;retry_after?:number};
+   // Never include raw Discord responses or credentials in the UI or log.
+   const code=Number.isInteger(d.code)?', code '+d.code:'';
+   const fields=Object.keys(d.errors||{}).filter(s=>/^[a-z0-9_]+$/i.test(s)).slice(0,8).join(', ');
+   return 'HTTP '+response.status+code+(fields?' · fields: '+fields:'')+(response.status===429&&Number.isFinite(d.retry_after)?' · retry in '+Math.ceil(d.retry_after!)+' seconds':'');
+  };
   const check=await request('/applications/@me');
   if(!check.ok)return reply({error:'Discord did not accept the bot token. Check the Bot tab or reset the token.'},400);
   const app=await check.json() as {id:string;verify_key:string;name:string;interactions_endpoint_url?:string};
@@ -22,12 +37,29 @@ export async function POST(req:Request){
   if(current&&current.application_id!==app.id)return reply({error:'A different FightRadar application is already connected. Contact the site owner before replacing it.'},409);
   if(app.interactions_endpoint_url&&app.interactions_endpoint_url!==discordEndpoint)return reply({error:'This app already uses a different interactions endpoint. Remove it in the Developer Portal before connecting FightRadar.'},409);
   await db().prepare('INSERT INTO fan_discord_app(id,application_id,public_key,name,ready,updated) VALUES(1,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET public_key=excluded.public_key,name=excluded.name,updated=excluded.updated').bind(app.id,app.verify_key.toLowerCase(),app.name,0,Date.now()).run();
-  const endpoint=await request('/applications/@me','PATCH',{interactions_endpoint_url:discordEndpoint});
-  if(!endpoint.ok)return reply({error:'Discord could not verify the endpoint. Your app details were saved; try connecting again, or paste the endpoint in General Information and save.'},502);
-  // Upsert commands individually so unrelated existing commands are not removed.
-  for(const command of discordCommands){
-   const registration=await request('/applications/'+app.id+'/commands','POST',command);
-   if(!registration.ok)return reply({error:'Discord accepted the endpoint but could not register every command. Try Connect again in a minute.'},502);
+  if(app.interactions_endpoint_url!==discordEndpoint){
+   const endpoint=await request('/applications/@me','PATCH',{interactions_endpoint_url:discordEndpoint});
+   if(!endpoint.ok)return reply({error:'Discord could not verify the endpoint ('+await diagnostic(endpoint)+'). Your app details were saved; try connecting again.'},502);
+  }
+  const path='/applications/'+app.id+'/commands';
+  const existing=await request(path);
+  if(!existing.ok)return reply({error:'Discord could not read existing commands ('+await diagnostic(existing)+').'},502);
+  const registered=await existing.json() as {id:string;name:string;type:number}[];
+  if(!Array.isArray(registered))return reply({error:'Discord returned an unexpected command list. Try again.'},502);
+  // New FightRadar apps contain only our commands. Batch registration avoids burst rate limits.
+  // Never bulk overwrite an app containing unrelated commands.
+  const unrelated=registered.some(c=>c.type!==1||!discordCommands.some(ours=>ours.name===c.name));
+  if(!unrelated){
+   const response=await request(path,'PUT',discordCommands);
+   if(!response.ok)return reply({error:'Discord could not register slash commands ('+await diagnostic(response)+').'},502);
+   const installed=await response.json() as {name:string;type:number}[];
+   if(!Array.isArray(installed)||!discordCommands.every(c=>installed.some(i=>i.name===c.name&&i.type===1)))return reply({error:'Discord did not confirm all FightRadar commands. Try again.'},502);
+  }else{
+   for(const command of discordCommands){
+    const response=await request(path,'POST',command);
+    if(!response.ok)return reply({error:'Discord could not register /'+command.name+' ('+await diagnostic(response)+').'},502);
+    if(response.headers.get('X-RateLimit-Remaining')==='0'){const seconds=Number(response.headers.get('X-RateLimit-Reset-After')||0);if(seconds>0&&seconds<=6)await new Promise(r=>setTimeout(r,Math.ceil(seconds*1000)+150))}
+   }
   }
   await db().prepare('UPDATE fan_discord_app SET ready=1,updated=? WHERE id=1').bind(Date.now()).run();
   return reply(dto(await getDiscordApp()));
