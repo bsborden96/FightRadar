@@ -29,6 +29,13 @@
       "when": 1797460320145,
       "tag": "0003_new_doctor_faustus",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797461460694,
+      "tag": "0004_sleepy_kronos",
+      "breakpoints": true
     }
   ]
 }

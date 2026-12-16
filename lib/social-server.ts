@@ -1,5 +1,5 @@
 import {env} from 'cloudflare:workers';
-export const bindings=env as unknown as {DB:D1Database;BUCKET:R2Bucket;FR_ADMIN_EMAIL?:string;FR_BOT_LINK_KEY?:string;FR_FIREBASE_API_KEY?:string;FR_FIREBASE_PROJECT_ID?:string};
+export const bindings=env as unknown as {DB:D1Database;BUCKET:R2Bucket;FR_ADMIN_EMAIL?:string;FR_BOT_LINK_KEY?:string;FR_FIREBASE_API_KEY?:string;FR_FIREBASE_PROJECT_ID?:string;FR_DISCORD_SECRET_KEY?:string};
 export const db=()=>bindings.DB;
 export const cors={'Access-Control-Allow-Origin':'https://bsborden96.github.io','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Cache-Control':'no-store'};
 export const reply=(v:unknown,status=200)=>Response.json(v,{status,headers:cors});
