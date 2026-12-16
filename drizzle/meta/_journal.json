@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797433980079,
+      "tag": "0000_wonderful_obadiah_stane",
+      "breakpoints": true
+    }
+  ]
+}
