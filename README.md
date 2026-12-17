@@ -17,3 +17,6 @@ Enable Email/Password in a Firebase project on the Spark plan. Set the backend r
 
 ### Fighter directory
 The historical fighter identity and tale-of-the-tape index is assembled from UFCStats public factual athlete data, as collected in the daily CSV snapshots at https://github.com/Greco1899/scrape_ufc_stats (fighter details and fighter TOTT CSVs). It includes former athletes and prospects, not a declaration of current UFC contracts. The current roster and official UFC athlete lookups supplement the historical index; official profiles are used for career records when available.
+
+### Historical UFC results
+The bundled historical fight index uses recorded fight-result facts from UFCStats, compiled using the public [UFCStats scrape archive](https://github.com/Greco1899/scrape_ufc_stats). This is a static snapshot, not a live or exhaustive MMA or boxing career database.
