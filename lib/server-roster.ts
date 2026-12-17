@@ -1,8 +1,9 @@
+import {guardedFetch} from '@/lib/security-store';
 import {parseRoster,parseOfficialSearch,rosterSource,type RosterFighter} from './ufc-roster-parser';
 import {rosterSnapshot} from './ufc-roster';
 const ttl=12*3600000;
 let cached:{at:number;fighters:RosterFighter[]}|undefined,pending:Promise<RosterFighter[]>|undefined;
-const fetchText=async(url:string)=>{const r=await fetch(url,{headers:{Accept:'text/html','User-Agent':'FightRadar/1.0 (public sports roster and athlete reference)'},signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Roster unavailable');return r.text()};
+const fetchText=async(url:string)=>{const r=await guardedFetch('roster',url,{headers:{Accept:'text/html','User-Agent':'FightRadar/1.0 (public sports roster and athlete reference)'},signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('Roster unavailable');return r.text()};
 export async function currentRoster(){
  if(cached&&Date.now()-cached.at<ttl)return cached.fighters;
  if(pending)return pending;

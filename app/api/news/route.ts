@@ -1,3 +1,4 @@
+import {guardedFetch} from '@/lib/security-store';
 import {pagesCors} from '@/lib/pages-cors';
 export const dynamic='force-dynamic';
 type Article={headline:string;url:string;published:string;sport:'UFC'|'BOXING';source:string};
@@ -6,7 +7,7 @@ let loading:Promise<Article[]>|undefined;
 async function readNews():Promise<Article[]>{
  const feeds=[['UFC','mma/ufc'],['BOXING','boxing']] as const;
  const results=await Promise.allSettled(feeds.map(async ([sport,path])=>{
-  const r=await fetch('https://site.api.espn.com/apis/site/v2/sports/'+path+'/news?limit=20',{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'}});
+  const r=await guardedFetch('news','https://site.api.espn.com/apis/site/v2/sports/'+path+'/news?limit=20',{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'}});
   if(!r.ok)throw Error('News unavailable');
   const data:any=await r.json();
   if(!Array.isArray(data.articles))throw Error('Invalid news feed');

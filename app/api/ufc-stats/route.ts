@@ -1,3 +1,4 @@
+import {guardedFetch} from '@/lib/security-store';
 import {pagesCors} from '@/lib/pages-cors';
 import {findFight,parseBout,type BoutStats} from '@/lib/ufc-round-stats';
 export const dynamic='force-dynamic';
@@ -6,7 +7,7 @@ const cache=new Map<string,{at:number;value:any}>();
 const inflight=new Map<string,Promise<any>>();
 async function get(url:string,ttl:number,json:boolean){
  const old=cache.get(url);if(old&&Date.now()-old.at<ttl)return old.value;
- if(!inflight.has(url))inflight.set(url,(async()=>{const res=await fetch(url,{signal:AbortSignal.timeout(10000),headers:{Accept:json?'application/json':'text/html'}});if(!res.ok)throw Error('Source unavailable');const value=json?await res.json():await res.text();if(cache.size>300)cache.clear();cache.set(url,{at:Date.now(),value});return value})().finally(()=>inflight.delete(url)));
+ if(!inflight.has(url))inflight.set(url,(async()=>{const res=await guardedFetch('stats',url,{signal:AbortSignal.timeout(10000),headers:{Accept:json?'application/json':'text/html'}});if(!res.ok)throw Error('Source unavailable');const value=json?await res.json():await res.text();if(cache.size>300)cache.clear();cache.set(url,{at:Date.now(),value});return value})().finally(()=>inflight.delete(url)));
  return inflight.get(url)!;
 }
 export async function GET(req:Request){

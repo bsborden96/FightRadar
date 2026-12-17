@@ -1,3 +1,4 @@
+import {limiter} from '@/lib/security-policy';
 import {accountAuth,clean,cors,db,reply,uid,validId} from '@/lib/social-server';
 import {fighterKey} from '@/lib/fan-tools';
 import {readCache} from '@/lib/discord-vault';
@@ -18,7 +19,7 @@ export async function POST(req:Request){
  try{
  const raw=await req.text();if(raw.length>12000)return reply({error:'Request too large'},413);
  const x=JSON.parse(raw),me=await accountAuth(x);if(!me)return reply({error:'Sign in to continue.'},401);
- const id=me.member,now=Date.now();
+ const id=me.member,now=Date.now();if(!limiter.allow('experience:'+id,120))return reply({error:'Too many requests. Try again shortly.'},429);
  if(x.action==='overview'){
   const [stats,seen,relations,discussions]=await Promise.all([
    db().prepare("SELECT (SELECT COUNT(*) FROM fan_picks WHERE member=?) picks,(SELECT COUNT(*) FROM fan_picks WHERE member=? AND points IS NOT NULL) settled,(SELECT COUNT(*) FROM fan_picks WHERE member=? AND points>0) correct,(SELECT COALESCE(SUM(points),0) FROM fan_picks WHERE member=?) points,(SELECT COUNT(*) FROM fan_cards WHERE member=?) cards,(SELECT COALESCE(SUM(judge_matches),0) FROM fan_cards WHERE member=?) matches,(SELECT COUNT(*) FROM fan_posts WHERE member=? AND hidden=0) posts,(SELECT COUNT(*) FROM fan_league_members WHERE member=?) leagues").bind(id,id,id,id,id,id,id,id).first(),

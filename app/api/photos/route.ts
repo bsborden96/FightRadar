@@ -1,3 +1,4 @@
+import {guardedFetch} from '@/lib/security-store';
 import {pagesCors} from '@/lib/pages-cors';
 import {profileKey,type Profile} from '@/lib/profile-data';
 export const dynamic='force-dynamic';
@@ -8,7 +9,7 @@ const strip=(s:string)=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/
 const slug=(n:string)=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const attr=(tag:string,k:string)=>strip(tag.match(new RegExp('\\b'+k+'=["\\\']([^"\\\']*)["\\\']','i'))?.[1]||'');
 const safe=(u:string,host:RegExp)=>host.test(u)&&!/(?:placeholder|default|no[-_ ]?image|silhouette|logo)/i.test(u);
-async function read(url:string,ms=6500){const res=await fetch(url,{headers:{Accept:'text/html,application/json','User-Agent':'FightRadar/1.1 (sports photo attribution)'},signal:AbortSignal.timeout(ms)});if(!res.ok)throw Error('Photo source unavailable');return res}
+async function read(url:string,ms=6500){const res=await guardedFetch('photos',url,{headers:{Accept:'text/html,application/json','User-Agent':'FightRadar/1.1 (sports photo attribution)'},signal:AbortSignal.timeout(ms)});if(!res.ok)throw Error('Photo source unavailable');return res}
 async function ufcPhoto(name:string):Promise<Profile|null>{
  try{const page='https://www.ufc.com/athlete/'+(alias[profileKey(name)]||slug(name)),raw=await (await read(page)).text();const actual=strip(raw.match(/<h1[^>]*class="[^"]*hero-profile__name[^"]*"[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'');
  if(profileKey(actual)!==profileKey(name)&&!(alias[profileKey(name)]&&profileKey(actual).startsWith(profileKey(name))))return null;

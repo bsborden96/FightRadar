@@ -1,3 +1,4 @@
+import {auditStatement,guardedFetch} from '@/lib/security-store';
 import {ensureSettings,getSettings,seal} from '@/lib/discord-vault';
 import {runDiscordAlerts} from '@/lib/discord-alerts';
 import {accountAuth,db,cors,reply} from '@/lib/social-server';
@@ -14,14 +15,14 @@ export async function POST(req:Request){
   if(!me||me.role!=='admin')return reply({error:'Administrator only'},403);
   const current=await getDiscordApp();
   if(x.action==='status')return reply(await dto(current));
-  if(x.action==='runAlerts'){return reply(await runDiscordAlerts())}
-  if(x.action==='disableAlerts'){await ensureSettings();await db().prepare('UPDATE fan_discord_settings SET bot_cipher=NULL,last_status=? WHERE id=1').bind('Alert delivery disabled by administrator').run();return reply(await dto(current))}
+  if(x.action==='runAlerts'){const result=await runDiscordAlerts();await auditStatement(me.member,'send_alerts','discord').run();return reply(result)}
+  if(x.action==='disableAlerts'){await ensureSettings();await db().batch([db().prepare('UPDATE fan_discord_settings SET bot_cipher=NULL,last_status=? WHERE id=1').bind('Alert delivery disabled by administrator'),auditStatement(me.member,'disable_alerts','discord')]);return reply(await dto(current))}
   if(x.action==='saveOdds'){
    if(typeof x.oddsKey!=='string'||!/^[a-zA-Z0-9_-]{15,150}$/.test(x.oddsKey))return reply({error:'Enter a valid Odds API key.'},400);
    const u=new URL('https://api.the-odds-api.com/v4/sports');u.searchParams.set('apiKey',x.oddsKey);
-   const r=await fetch(u,{signal:AbortSignal.timeout(10000)});if(!r.ok)return reply({error:'The Odds API rejected this key. Check it and try again.'},400);
+   const r=await guardedFetch('odds',u,{signal:AbortSignal.timeout(10000)});if(!r.ok)return reply({error:'The Odds API rejected this key. Check it and try again.'},400);
    await ensureSettings();await db().prepare('UPDATE fan_discord_settings SET odds_cipher=? WHERE id=1').bind(await seal(x.oddsKey,'odds')).run();
-   await db().prepare("DELETE FROM fan_discord_cache WHERE key LIKE 'odds:%' OR key LIKE 'odds-attempt:%'").run();
+   await db().batch([db().prepare("DELETE FROM fan_discord_cache WHERE key LIKE 'odds:%' OR key LIKE 'odds-attempt:%'"),auditStatement(me.member,'save_odds','discord')]);
    return reply(await dto(current));
   }
   if(x.action!=='connect'||typeof x.token!=='string'||!/^[A-Za-z0-9_.-]{30,250}$/.test(x.token))return reply({error:'Enter the bot token from the Discord Developer Portal.'},400);
@@ -75,6 +76,6 @@ export async function POST(req:Request){
   }
   await db().prepare('UPDATE fan_discord_app SET ready=1,updated=? WHERE id=1').bind(Date.now()).run();
   if(x.enableAlerts===true){await ensureSettings();await db().prepare('UPDATE fan_discord_settings SET bot_cipher=? WHERE id=1').bind(await seal(x.token,'bot')).run()}
-  return reply(await dto(await getDiscordApp()));
+  await auditStatement(me.member,'connect_discord','discord').run();return reply(await dto(await getDiscordApp()));
  }catch{return reply({error:'Could not connect to Discord. Try again in a moment.'},503)}
 }

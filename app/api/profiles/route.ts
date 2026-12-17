@@ -1,3 +1,4 @@
+import {guardedFetch} from '@/lib/security-store';
 import {knownProfile,type Profile} from '@/lib/profile-data';
 import {parseCareer} from '@/lib/career';
 export const dynamic='force-dynamic';
@@ -5,12 +6,12 @@ export const dynamic='force-dynamic';
 const cache=new Map<string,{at:number;value:Profile}>();
 const clean=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/[^a-zA-Z0-9]/g,'').toLowerCase();
 const strip=(s:string)=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").trim().slice(0,180);
-async function api(base:string,params:Record<string,string>){const q=new URLSearchParams({...params,format:'json',formatversion:'2'});const r=await fetch(base+'?'+q,{headers:{'User-Agent':'FightRadar/1.0 (private sports schedule; image attribution provided)','Accept':'application/json'},signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error('Profile HTTP '+r.status);return await r.json() as any}
+async function api(base:string,params:Record<string,string>){const q=new URLSearchParams({...params,format:'json',formatversion:'2'});const r=await guardedFetch('profiles',base+'?'+q,{headers:{'User-Agent':'FightRadar/1.0 (private sports schedule; image attribution provided)','Accept':'application/json'},signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error('Profile HTTP '+r.status);return await r.json() as any}
 const WIKI='https://en.wikipedia.org/w/api.php',COMMONS='https://commons.wikimedia.org/w/api.php',DATA='https://www.wikidata.org/w/api.php';
 const metric=(val:any)=>{const x=Number(val?.amount);if(!Number.isFinite(x))return undefined;const u=val.unit?.split('/').at(-1);return u==='Q11573'?Math.round(x*100):u==='Q174728'?Math.round(x):u==='Q218593'?Math.round(x*2.54):u==='Q3710'?Math.round(x*30.48):undefined};
 const heightText=(cm:number)=>{const inches=Math.round(cm/2.54);return Math.floor(inches/12)+"′ "+inches%12+"″ ("+cm+" cm)"};
 const aliases:Record<string,string>={robertvalentin:'robert-valentin-frey',seanking:'sean-king-iii'};
-const readText=async(url:string)=>{const r=await fetch(url,{headers:{Accept:'text/html','User-Agent':'FightRadar/1.0 (sports schedule and sourced fighter information)'},signal:AbortSignal.timeout(8500)});if(!r.ok)throw Error('Profile unavailable');return r.text()};
+const readText=async(url:string)=>{const r=await guardedFetch('profiles',url,{headers:{Accept:'text/html','User-Agent':'FightRadar/1.0 (sports schedule and sourced fighter information)'},signal:AbortSignal.timeout(8500)});if(!r.ok)throw Error('Profile unavailable');return r.text()};
 const grab=(html:string,re:RegExp)=>strip(html.match(re)?.[1]||'');
 async function officialUfc(name:string,seed?:Profile):Promise<Profile|undefined>{
  const slug=aliases[clean(name)]||name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');

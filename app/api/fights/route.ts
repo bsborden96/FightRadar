@@ -1,3 +1,4 @@
+import {guardedFetch} from '@/lib/security-store';
 import {type Event} from '@/lib/fights';
 import {parseUfcCalendar,parseBoxing,mergeFeed,UFC_FEED,BOXING_FEED,BOXING_SCHEDULE} from '@/lib/feeds';
 export const dynamic='force-dynamic';
@@ -6,7 +7,7 @@ let ufc:Entry|undefined,boxing:Entry|undefined,checking:Promise<void>|undefined,
 let ufcOK=false,boxingOK=false,boxingResultsOK=false;
 const SIX_HOURS=15*60_000;
 const fightWindow=(entries?:Entry)=>entries?.events.some(e=>e.status==='live'||(e.status==='scheduled'&&e.time&&Date.now()>=Date.parse(e.time)-3600_000&&Date.now()< (e.endTime?Date.parse(e.endTime):Date.parse(e.time)+8*3600_000)+3600_000));
-async function read(url:string){const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{Accept:'application/json, text/calendar, text/plain'}} as RequestInit);if(!r.ok)throw Error('Feed HTTP '+r.status);return r}
+async function read(url:string){const r=await guardedFetch('fights',url,{signal:AbortSignal.timeout(12000),headers:{Accept:'application/json, text/calendar, text/plain'}} as RequestInit);if(!r.ok)throw Error('Feed HTTP '+r.status);return r}
 async function sync(){
  const now=Date.now();
  const jobs:Promise<void>[]=[];

@@ -1,9 +1,10 @@
+import {guardedFetch} from '@/lib/security-store';
 import {rankingsSnapshot,type RankGroup,type RankRow,orgs} from '@/lib/rankings';
 const cache=new Map<string,{at:number;groups:RankGroup[]}>();
 const pending=new Map<string,Promise<RankGroup[]>>();
 const clean=(s:string)=>s.replace(/<[^>]*>/g,' ').replace(/&(?:amp|#38);/g,'&').replace(/&(?:apos|#39|#x27);/g,"'").replace(/&(?:nbsp|#160);/g,' ').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n))).replace(/\s+/g,' ').trim();
 async function read(url:string,accept:string){
- const r=await fetch(url,{headers:{Accept:accept},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Rankings unavailable');return r;
+ const r=await guardedFetch('rankings',url,{headers:{Accept:accept},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Rankings unavailable');return r;
 }
 function parseUfcRankings(html:string):RankGroup[]{
  const groups:RankGroup[]=[];
