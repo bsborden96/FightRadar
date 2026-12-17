@@ -1,4 +1,4 @@
-import {runCommunityBackup} from '@/lib/community-backup';
+import {runMaintenance} from '@/lib/maintenance';
 import {runDiscordAlerts} from '@/lib/discord-alerts';
 export const dynamic='force-dynamic';
 const bytes=(s:string)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
@@ -16,4 +16,4 @@ async function allowed(req:Request){
   return crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,bytes(s),new TextEncoder().encode(h+'.'+p))
  }catch{return false}
 }
-export async function POST(req:Request){if(!await allowed(req))return Response.json({error:'Unauthorized scheduler'},{status:401});await runCommunityBackup().catch(()=>{});return Response.json(await runDiscordAlerts(),{headers:{'Cache-Control':'no-store'}})}
+export async function POST(req:Request){if(!await allowed(req))return Response.json({error:'Unauthorized scheduler'},{status:401});await runMaintenance().catch(()=>{});return Response.json(await runDiscordAlerts(),{headers:{'Cache-Control':'no-store'}})}

@@ -57,6 +57,13 @@
       "when": 1797527740704,
       "tag": "0007_free_iron_man",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797530178571,
+      "tag": "0008_elite_red_ghost",
+      "breakpoints": true
     }
   ]
 }

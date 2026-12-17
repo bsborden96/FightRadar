@@ -1,3 +1,5 @@
+import {maintenanceStatus,runMaintenance} from '@/lib/maintenance';
+import {deleteAccount,deletedProvider} from '@/lib/account-deletion';
 import {limiter,isSpam} from '@/lib/security-policy';
 import {securitySummary,auditStatement} from '@/lib/security-store';
 import {discordReady} from '@/lib/discord-server';
@@ -32,6 +34,7 @@ export async function POST(req:Request){
  const user=result.users?.[0];if(!user||user.disabled||user.localId!==claim.sub||!user.emailVerified||!user.email)return reply({error:'Verify your email address before signing in.'},403);
  if(!Number.isFinite(Number(claim.auth_time))||(user.validSince&&Number(user.validSince)>Number(claim.auth_time)))return reply({error:'Session expired. Sign in again.'},401);
  const provider='firebase:'+project+':'+user.localId,now=Date.now(),admin=!!bindings.FR_ADMIN_EMAIL&&user.email.trim().toLowerCase()===bindings.FR_ADMIN_EMAIL.trim().toLowerCase();
+ if(await deletedProvider(provider))return reply({error:'This account was deleted. Contact support if its sign-in has not been removed.'},410);
  let found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(provider).first<{member:string}>();
  if(x.link===true){const previous=await accountAuth(x);if(!previous)return reply({error:'Sign in to your existing account before linking.'},401);
  if(found&&found.member!==previous.member)return reply({error:'This email already belongs to another FightRadar profile.'},409);
@@ -40,7 +43,7 @@ export async function POST(req:Request){
  await db().prepare('UPDATE fan_accounts SET provider_id=? WHERE member=?').bind(provider,previous.member).run();found={member:previous.member};
  }
  if(!found){let id=uid();if(validId(x.legacy?.id)&&secretValid(x.legacy?.secret)){const old=await db().prepare('SELECT m.id FROM fan_members m LEFT JOIN fan_accounts a ON a.member=m.id WHERE m.id=? AND m.secret_hash=? AND a.member IS NULL').bind(x.legacy.id,await digest(x.legacy.secret)).first<{id:string}>();if(old)id=old.id}
- const handle='fan_'+id.slice(0,12);await db().batch([db().prepare('INSERT OR IGNORE INTO fan_members(id,secret_hash,name,joined) VALUES(?,?,?,?)').bind(id,await digest(random()),'Fight Fan',now),db().prepare('INSERT OR IGNORE INTO fan_accounts(member,provider_id,handle,role,created) VALUES(?,?,?,?,?)').bind(id,provider,handle,admin?'admin':'member',now)]);found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(provider).first<{member:string}>();}
+ const handle='fan_'+id.slice(0,12);await db().batch([db().prepare('INSERT OR IGNORE INTO fan_members(id,secret_hash,name,joined) VALUES(?,?,?,?)').bind(id,await digest(random()),'Fight Fan',now),db().prepare('INSERT OR IGNORE INTO fan_accounts(member,provider_id,handle,role,created) SELECT ?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM fr_deleted_accounts WHERE provider_hash=?)').bind(id,provider,handle,admin?'admin':'member',now,await digest(provider))]);found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(provider).first<{member:string}>();}
  if(!found)return reply({error:'Unable to create profile'},503);
  await db().prepare('UPDATE fan_accounts SET role=? WHERE member=?').bind(admin?'admin':'member',found.member).run();
  const a=await getAccount(found.member);if(!a||a.suspended)return reply({error:'Account suspended'},403);
@@ -70,7 +73,10 @@ export async function POST(req:Request){
  if(x.action==='discordRedeem'){const key=req.headers.get('Authorization')||'';if(!bindings.FR_BOT_LINK_KEY||key!=='Bearer '+bindings.FR_BOT_LINK_KEY)return reply({error:'Bot link service unavailable'},403);if(typeof x.code!=='string'||!/^[a-f0-9]{16}$/.test(x.code)||typeof x.discordId!=='string'||!/^\d{17,20}$/.test(x.discordId))return reply({error:'Invalid pairing code'},400);const grant=await db().prepare('DELETE FROM fan_discord_codes WHERE code_hash=? AND expires>? RETURNING member').bind(await digest(x.code),Date.now()).first<{member:string}>();if(!grant)return reply({error:'Code expired or already used'},404);const member=await getAccount(grant.member);if(!member||member.suspended)return reply({error:'Account unavailable'},403);const collision=await db().prepare('SELECT member FROM fan_discord_links WHERE discord_id=? AND member<>?').bind(x.discordId,member.member).first();if(collision)return reply({error:'Discord account already linked elsewhere'},409);await db().prepare('INSERT INTO fan_discord_links(member,discord_id,created) VALUES(?,?,?) ON CONFLICT(member) DO UPDATE SET discord_id=excluded.discord_id,created=excluded.created').bind(member.member,x.discordId,Date.now()).run();return reply({ok:true,handle:member.handle})}
  const me=await accountAuth(x);if(!me)return reply({error:'Sign in to your FightRadar account first.'},401);const id=me.member,now=Date.now();
  if(!limiter.allow('account:'+id,120))return reply({error:'Slow down and try again shortly.'},429);
- if(x.action==='security'){if(me.role!=='admin')return reply({error:'Administrator only'},403);return reply(await securitySummary())}
+ if(x.action==='security'){if(me.role!=='admin')return reply({error:'Administrator only'},403);return reply({...await securitySummary(),...await maintenanceStatus()})}
+ if(x.action==='runMaintenance'){if(me.role!=='admin')return reply({error:'Administrator only'},403);if(!limiter.allow('maintenance:'+id,2))return reply({error:'Try again later.'},429);return reply(await runMaintenance())}
+ if(x.action==='deleteAccount'){if(!limiter.allow('delete:'+id,4))return reply({error:'Too many attempts. Try again shortly.'},429);const result=await deleteAccount(me,x.idToken,x.confirmation);return reply(result,result.status)}
+ if(x.action==='accountSettings'){const row=await db().prepare('SELECT provider_id FROM fan_accounts WHERE member=?').bind(id).first<{provider_id:string}>();return reply({canDelete:me.role!=='admin'&&!!row,emailLinked:!!row?.provider_id.startsWith('firebase:')});}
  if(x.action==='touchSession'){
  // Extend only unexpired sessions, on visible client activity. Throttle writes to once per 15 minutes.
  const hash=await digest(x.secret),expires=now+SESSION_TTL;

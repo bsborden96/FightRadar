@@ -24,3 +24,5 @@ export const notificationReads=sqliteTable('fan_notification_reads',{member:text
 export const providerBudget=sqliteTable('fr_provider_budget',{day:text('day').notNull(),provider:text('provider').notNull(),used:integer('used').notNull()},t=>[primaryKey({columns:[t.day,t.provider]})]);
 export const securityMetrics=sqliteTable('fr_security_metrics',{day:text('day').notNull(),route:text('route').notNull(),kind:text('kind').notNull(),count:integer('count').notNull()},t=>[primaryKey({columns:[t.day,t.route,t.kind]})]);
 export const securityAudit=sqliteTable('fr_security_audit',{id:text('id').primaryKey(),actor:text('actor').notNull(),operation:text('operation').notNull(),target:text('target').notNull(),created:integer('created').notNull()},t=>[index('fr_security_audit_created').on(t.created)]);
+// A tombstone prevents a deleted Firebase identity from silently recreating its old account.
+export const deletedAccounts=sqliteTable('fr_deleted_accounts',{providerHash:text('provider_hash').primaryKey(),member:text('member').notNull(),deletedAt:integer('deleted_at').notNull(),avatarKey:text('avatar_key')});

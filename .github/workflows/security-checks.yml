@@ -1,0 +1,31 @@
+name: FightRadar security checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '31 10 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install tsc --noEmit
+      - run: node tests/security-policy.mjs
+      - run: node tests/session-security.mjs
+      - run: node tests/maintenance.mjs
+      - run: npx --no-install vite build --config vite.pages.config.ts
+      - name: Dependency vulnerability audit
+        if: always()
+        run: npm audit --audit=true --audit-level=high
+      - name: Live backend health check
+        if: always() && github.event_name != 'pull_request'
+        run: curl --fail --silent --show-error --max-time 20 https://fightradar-hq.spbgxrmpnk.chatgpt.site/api/health | jq -e '.ok == true'
