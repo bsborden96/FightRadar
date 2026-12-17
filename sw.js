@@ -1,6 +1,6 @@
 // The document must always be revalidated. Only content-hashed scripts/styles
 // may be served cache-first; installed iOS web apps otherwise retain old shells.
-const CACHE='fightradar-shell-v33';
+const CACHE='fightradar-shell-v35';
 const ROOT=new URL('./',self.registration.scope).href;
 const isHashed=url=>/\/assets\/[^/]+-[\w-]+\.(?:js|css)$/.test(new URL(url).pathname);
 const fresh=request=>fetch(request,{cache:'no-store'});
