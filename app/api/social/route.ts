@@ -3,6 +3,7 @@ import {accountAuth,accountDTO,bindings,clean,cors,db,digest,random,reply,secret
 import {isForumTopic} from '@/lib/forum-topics';
 export const dynamic='force-dynamic';
 export async function OPTIONS(){return new Response(null,{status:204,headers:cors})}
+const SESSION_TTL=7*86400000;
 const publicFields='a.member id,a.handle,m.name,a.bio,a.avatar,a.favorites,a.created';
 const blocked='NOT EXISTS(SELECT 1 FROM fan_relations r WHERE r.kind=\'block\' AND ((r.source=? AND r.target=a.member) OR (r.target=? AND r.source=a.member)))';
 const profileSql='SELECT '+publicFields+' FROM fan_accounts a JOIN fan_members m ON m.id=a.member WHERE a.suspended=0';
@@ -27,7 +28,7 @@ export async function POST(req:Request){
  if(!verified.ok)return reply({error:'Unable to verify your sign-in. Try again.'},401);
  const result=await verified.json() as {users?:{localId:string;email:string;emailVerified:boolean;disabled?:boolean;validSince?:string}[]};
  const user=result.users?.[0];if(!user||user.disabled||user.localId!==claim.sub||!user.emailVerified||!user.email)return reply({error:'Verify your email address before signing in.'},403);
- if(user.validSince&&Number(user.validSince)>Number(claim.auth_time))return reply({error:'Session expired. Sign in again.'},401);
+ if(!Number.isFinite(Number(claim.auth_time))||(user.validSince&&Number(user.validSince)>Number(claim.auth_time)))return reply({error:'Session expired. Sign in again.'},401);
  const provider='firebase:'+project+':'+user.localId,now=Date.now(),admin=!!bindings.FR_ADMIN_EMAIL&&user.email.trim().toLowerCase()===bindings.FR_ADMIN_EMAIL.trim().toLowerCase();
  let found=await db().prepare('SELECT member FROM fan_accounts WHERE provider_id=?').bind(provider).first<{member:string}>();
  if(x.link===true){const previous=await accountAuth(x);if(!previous)return reply({error:'Sign in to your existing account before linking.'},401);
@@ -41,7 +42,16 @@ export async function POST(req:Request){
  if(!found)return reply({error:'Unable to create profile'},503);
  await db().prepare('UPDATE fan_accounts SET role=? WHERE member=?').bind(admin?'admin':'member',found.member).run();
  const a=await getAccount(found.member);if(!a||a.suspended)return reply({error:'Account suspended'},403);
- const secret=random();await db().batch([db().prepare('DELETE FROM fan_sessions WHERE expires<?').bind(now),db().prepare('INSERT INTO fan_sessions(token_hash,member,expires) VALUES(?,?,?)').bind(await digest(secret),a.member,now+7*86400000)]);return reply({identity:{id:a.member,secret,name:a.name,account:true},profile:accountDTO(a)});
+ const secret=random(),expires=now+SESSION_TTL;
+ // Firebase reports the time before which credentials have been invalidated (e.g. password reset).
+ // Existing Firebase sessions have a seven-day absolute lifetime, so expiry gives their issue time.
+ const changes=[db().prepare('DELETE FROM fan_sessions WHERE expires<=?').bind(now)];
+ if(x.link===true)changes.push(db().prepare('DELETE FROM fan_sessions WHERE member=?').bind(a.member));
+ else if(user.validSince&&Number.isFinite(Number(user.validSince)))changes.push(db().prepare('DELETE FROM fan_sessions WHERE member=? AND expires<?').bind(a.member,Number(user.validSince)*1000+SESSION_TTL));
+ // Rotate the current device's credential when reauthenticating, without affecting other devices.
+ if(x.id===a.member&&secretValid(x.secret))changes.push(db().prepare('DELETE FROM fan_sessions WHERE member=? AND token_hash=?').bind(a.member,await digest(x.secret)));
+ changes.push(db().prepare('INSERT INTO fan_sessions(token_hash,member,expires) VALUES(?,?,?)').bind(await digest(secret),a.member,expires));
+ await db().batch(changes);return reply({identity:{id:a.member,secret,name:a.name,account:true,expires},profile:accountDTO(a)});
  }
  if(x.action==='exchange'){
  if(!secretValid(x.code)||!secretValid(x.state))return reply({error:'Invalid sign-in'},400);
@@ -53,7 +63,7 @@ export async function POST(req:Request){
  // Admin privileges are derived only from the configured owner email during hosted sign-in.
  await db().prepare("UPDATE fan_accounts SET role=? WHERE member=?").bind(grant.admin?'admin':'member',found.member).run();
  const a=await getAccount(found.member);if(!a||a.suspended)return reply({error:'Account suspended'},403);
- const secret=random();await db().batch([db().prepare('DELETE FROM fan_sessions WHERE expires<?').bind(now),db().prepare('INSERT INTO fan_sessions(token_hash,member,expires) VALUES(?,?,?)').bind(await digest(secret),a.member,now+30*86400000)]);return reply({identity:{id:a.member,secret,name:a.name,account:true},profile:accountDTO(a)});
+ const secret=random(),expires=now+SESSION_TTL;await db().batch([db().prepare('DELETE FROM fan_sessions WHERE expires<=?').bind(now),db().prepare('INSERT INTO fan_sessions(token_hash,member,expires) VALUES(?,?,?)').bind(await digest(secret),a.member,expires)]);return reply({identity:{id:a.member,secret,name:a.name,account:true,expires},profile:accountDTO(a)});
  }
  if(x.action==='discordRedeem'){const key=req.headers.get('Authorization')||'';if(!bindings.FR_BOT_LINK_KEY||key!=='Bearer '+bindings.FR_BOT_LINK_KEY)return reply({error:'Bot link service unavailable'},403);if(typeof x.code!=='string'||!/^[a-f0-9]{16}$/.test(x.code)||typeof x.discordId!=='string'||!/^\d{17,20}$/.test(x.discordId))return reply({error:'Invalid pairing code'},400);const grant=await db().prepare('DELETE FROM fan_discord_codes WHERE code_hash=? AND expires>? RETURNING member').bind(await digest(x.code),Date.now()).first<{member:string}>();if(!grant)return reply({error:'Code expired or already used'},404);const member=await getAccount(grant.member);if(!member||member.suspended)return reply({error:'Account unavailable'},403);const collision=await db().prepare('SELECT member FROM fan_discord_links WHERE discord_id=? AND member<>?').bind(x.discordId,member.member).first();if(collision)return reply({error:'Discord account already linked elsewhere'},409);await db().prepare('INSERT INTO fan_discord_links(member,discord_id,created) VALUES(?,?,?) ON CONFLICT(member) DO UPDATE SET discord_id=excluded.discord_id,created=excluded.created').bind(member.member,x.discordId,Date.now()).run();return reply({ok:true,handle:member.handle})}
  const me=await accountAuth(x);if(!me)return reply({error:'Sign in to your FightRadar account first.'},401);const id=me.member,now=Date.now();
@@ -61,6 +71,7 @@ export async function POST(req:Request){
  if(x.action==='discordStatus'){const linked=await db().prepare('SELECT 1 FROM fan_discord_links WHERE member=?').bind(id).first();return reply({linked:!!linked,ready:!!bindings.FR_BOT_LINK_KEY||await discordReady()})}
  if(x.action==='discordCode'){if(!bindings.FR_BOT_LINK_KEY&&!await discordReady())return reply({error:'Discord bot must be configured before pairing.'},409);const code=random().slice(0,16);await db().batch([db().prepare('DELETE FROM fan_discord_codes WHERE member=? OR expires<?').bind(id,now),db().prepare('INSERT INTO fan_discord_codes(code_hash,member,expires) VALUES(?,?,?)').bind(await digest(code),id,now+600000)]);return reply({code})}
  if(x.action==='discordUnlink'){await db().batch([db().prepare('DELETE FROM fan_discord_links WHERE member=?').bind(id),db().prepare('DELETE FROM fan_discord_codes WHERE member=?').bind(id)]);return reply({ok:true})}
+ if(x.action==='logoutAll'){await db().prepare('DELETE FROM fan_sessions WHERE member=?').bind(id).run();return reply({ok:true})}
  if(x.action==='logout'){await db().prepare('DELETE FROM fan_sessions WHERE token_hash=? AND member=?').bind(await digest(x.secret),id).run();return reply({ok:true})}
  if(x.action==='profile'){const name=clean(x.name,30),handle=clean(x.handle,24).toLowerCase(),bio=clean(x.bio,300),favorites=Array.isArray(x.favorites)?x.favorites.filter((s:unknown)=>typeof s==='string').map((s:string)=>clean(s,70)).filter(Boolean).slice(0,30):[];if(name.length<2||!/^[a-z0-9_]{3,24}$/.test(handle))return reply({error:'Use a display name and a username with 3–24 letters, numbers or underscores.'},400);if(await db().prepare('SELECT 1 FROM fan_accounts WHERE handle=? AND member<>?').bind(handle,id).first())return reply({error:'Username already taken.'},409);await db().batch([db().prepare('UPDATE fan_members SET name=? WHERE id=?').bind(name,id),db().prepare('UPDATE fan_accounts SET handle=?,bio=?,favorites=? WHERE member=?').bind(handle,bio,JSON.stringify(favorites),id)]);return reply({profile:accountDTO((await getAccount(id))!)})}
  if(x.action==='avatar'){if(x.image===null){await db().prepare('UPDATE fan_accounts SET avatar=NULL WHERE member=?').bind(id).run();if(me.avatar)await bindings.BUCKET.delete(me.avatar);return reply({ok:true,avatar:null})}if(typeof x.image!=='string'||x.image.length>230000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.image))return reply({error:'Choose a JPEG photo under 170 KB.'},400);const bytes=Uint8Array.from(atob(x.image.split(',')[1]),c=>c.charCodeAt(0));if(bytes.length>170000||bytes[0]!==255||bytes[1]!==216||bytes[2]!==255)return reply({error:'Invalid JPEG image'},400);const key='avatars/'+id+'/'+uid()+'.jpg';await bindings.BUCKET.put(key,bytes,{httpMetadata:{contentType:'image/jpeg'}});await db().prepare('UPDATE fan_accounts SET avatar=? WHERE member=?').bind(key,id).run();if(me.avatar)await bindings.BUCKET.delete(me.avatar);return reply({ok:true,avatar:key})}
