@@ -22,6 +22,7 @@ jobs:
       - run: node tests/security-policy.mjs
       - run: node tests/session-security.mjs
       - run: node tests/maintenance.mjs
+      - run: node tests/discord-odds.mjs
       - run: npx --no-install vite build --config vite.pages.config.ts
       - name: Dependency vulnerability audit
         if: always()

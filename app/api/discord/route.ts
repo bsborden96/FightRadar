@@ -1,7 +1,7 @@
 import {fighterDirectory} from '@/lib/ufc-roster';
 import {currentRoster,officialSearch} from '@/lib/server-roster';
 import {db} from '@/lib/social-server';
-import {getOdds,oddsText} from '@/lib/discord-odds';
+import {getOdds,oddsText,fightCardOdds} from '@/lib/discord-odds';
 import {discordScore,linkedMember} from '@/lib/discord-score';
 import {getSettings} from '@/lib/discord-vault';
 import {waitUntil} from 'cloudflare:workers';
@@ -45,14 +45,20 @@ async function command(i:any){
  if(cmd==='tonight')rows=events.filter(e=>e.date===today&&e.status!=='finished');
  if(cmd==='weekend'){const d=new Date(today+'T12:00:00Z'),offset=(6-d.getUTCDay()+7)%7;d.setUTCDate(d.getUTCDate()+(d.getUTCDay()===0?-1:offset));const fri=new Date(d);fri.setUTCDate(fri.getUTCDate()-1);const sun=new Date(d);sun.setUTCDate(sun.getUTCDate()+1);rows=rows.filter(e=>e.date>=fri.toISOString().slice(0,10)&&e.date<=sun.toISOString().slice(0,10))}
  if(cmd==='results')rows=events.filter(e=>e.status==='finished').sort((a,b)=>b.date.localeCompare(a.date));
- if(cmd==='fightcard'){const q=norm(option('search'));if(!q)return plain('Enter a fighter or event name.');rows=events.filter(e=>norm([e.name,...e.fights.flatMap(f=>[f.a,f.b])].join(' ')).includes(q)).sort((a,b)=>Number(b.status==='scheduled')-Number(a.status==='scheduled')||b.date.localeCompare(a.date))}
+ if(cmd==='fightcard'){const q=norm(option('search'));if(!q)return plain('Enter a fighter or event name.');rows=events.filter(e=>norm([e.name,...e.fights.flatMap(f=>[f.a,f.b])].join(' ')).includes(q)).sort((a,b)=>Number(b.status!=='finished')-Number(a.status!=='finished')||(a.status!=='finished'&&b.status!=='finished'?a.date.localeCompare(b.date):b.date.localeCompare(a.date)))}
  if(!rows.length)return embed('FightRadar · '+cmd,'No matching cards in the available feed.',[],mode);
  const odds=cmd==='results'?[]:await getOdds();
  if(cmd==='fightcard'){
- const cards=rows.slice(0,2).map(e=>({title:clip(e.sport+' · '+title(e),256),description:clip(time(e)+' · '+e.name+'\n'+e.fights.slice(0,16).map(f=>'**'+f.a+' vs '+f.b+'**'+(f.championship?' · '+f.championship:'')+'\n'+(f.winner?f.winner+' · '+(f.method||'Result'):oddsText(e,f,odds))).join('\n\n')+sourceUrl(e),2450),color:0xef4444,url:fightRadarWebsite,footer:{text:mode+' · Moneyline odds are informational and may change'}}));
- return {embeds:cards,allowed_mentions:noMentions};
+ const e=rows[0],{rows:bouts,posted,eligible}=fightCardOdds(e,odds);
+ const coverage=e.status==='finished'?'Final results':posted+' of '+eligible+' announced matchups with moneyline odds';
+ // Discord allows 25 fields per embed and 6,000 characters across embeds.
+ // Preserve complete fields and disclose how many bouts remain rather than silently clipping.
+ const fields:{name:string;value:string;inline:boolean}[]=[];let used=900;
+ for(const b of bouts){if(fields.length>=25||used+b.name.length+b.value.length>5500)break;fields.push({...b,inline:false});used+=b.name.length+b.value.length}
+ const more=bouts.length-fields.length;const description=[time(e),e.name,e.network!=='TBA'?e.network:'',coverage,more?more+' more bouts on the website.':'',rows.length>1?'Showing the first matching card. Refine the search for other events.':''].filter(Boolean).join(' · ');
+ return {embeds:[{title:clip(e.sport+' · '+title(e),256),description:clip(description,500),fields,color:0xef4444,url:fightRadarWebsite+'#schedule/fight/'+encodeURIComponent(e.id),footer:{text:clip(mode+' · Odds are informational; unavailable lines are not estimated',160)}}],allowed_mentions:noMentions};
  }
- const fields=rows.slice(0,5).map(e=>({name:e.sport+' · '+title(e),value:cmd==='results'?clip(e.fights.map(f=>f.a+' vs '+f.b+(f.winner?' — '+f.winner+' · '+(f.method||'Result')+(f.round?' R'+f.round:''):'')).join('\n'),650)+sourceUrl(e):time(e)+'\n'+[e.headline,e.network].filter(Boolean).join(' · ')+(e.fights[0]?'\n'+oddsText(e,e.fights[0],odds):'')+sourceUrl(e)}));
+ const fields=rows.slice(0,5).map(e=>({name:e.sport+' · '+title(e),value:cmd==='results'?clip(e.fights.map(f=>f.a+' vs '+f.b+(f.winner?' — '+f.winner+' · '+(f.method||'Result')+(f.round?' R'+f.round:''):'')).join('\n'),650)+sourceUrl(e):time(e)+'\n'+[e.headline,e.network].filter(Boolean).join(' · ')+(e.fights[0]?'\nMain event moneyline\n'+oddsText(e,e.fights[0],odds)+'\nCard coverage: '+fightCardOdds(e,odds).posted+'/'+fightCardOdds(e,odds).eligible+' announced bouts · /fightcard for all lines':'')+sourceUrl(e)}));
  const c=rows[0]?.colors?.[0];return embed('FightRadar · '+cmd,cmd==='results'?'Recent fight results':'Fight cards and schedule',fields,mode,c&&/^#[a-f0-9]{6}$/i.test(c)?parseInt(c.slice(1),16):0xef4444);
 }
 export async function POST(req:Request){
